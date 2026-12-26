@@ -41,6 +41,7 @@ import {
   ResumeButton,
 } from '@/components/NetlifyClonedSections';
 import { ResumeModal } from '@/components/ResumeModal';
+import { ModelShowcaseSection } from '@/components/ModelShowcaseSection';
 import type { CircularCarouselItem } from '@/components/CircularCarousel';
 
 // Lazy-load heavy 3D / WebGL React Bits components for smooth mobile performance
@@ -462,6 +463,9 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       {/* Workflow Automation MagicBento & Live Owner Dashboard (from swarajpatil1.netlify.app) */}
       <AutomationShowcase theme={theme} />
       <DashboardShowcase />
+
+      {/* Interactive 3D Models Showcase (React Bits ModelViewer) */}
+      <ModelShowcaseSection theme={theme} />
 
       {/* // 05 â€” ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
       <section id="gallery" className="relative py-20 sm:py-28 overflow-hidden">
