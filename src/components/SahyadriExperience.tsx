@@ -33,7 +33,6 @@ import AnimatedContent from '@/components/AnimatedContent';
 import {
   StackMarqueeStrip,
   AutomationShowcase,
-  DashboardShowcase,
   SystemProfileTerminal,
   HonorsTimeline,
   ScopeEstimator,
@@ -460,9 +459,8 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
 
       <GuitarStringDivider noteFreq={196.0} noteLabel="G3" soundEnabled={soundEnabled} />
 
-      {/* Workflow Automation MagicBento & Live Owner Dashboard (from swarajpatil1.netlify.app) */}
+      {/* Unified Workflow Automation & Owner Dashboard (MagicBento) */}
       <AutomationShowcase theme={theme} />
-      <DashboardShowcase />
 
       {/* Interactive 3D Models Showcase (React Bits ModelViewer) */}
       <ModelShowcaseSection theme={theme} />

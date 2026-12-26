@@ -1,7 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ArrowDown,
   ArrowRight,
   Award,
   CheckCircle2,
@@ -152,65 +151,84 @@ export const StackMarqueeStrip: React.FC = () => (
   </div>
 );
 
-/** 2. Workflow Automation Bento (MagicBento) + Bridge into Live Owner View */
+/** 2. Unified Workflow Automation & Owner Dashboard (MagicBento) */
 export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'dark' }) => {
+  const [period, setPeriod] = useState<'this' | 'last'>('this');
   const glowColor = theme === 'dark' ? '#8b5cf6' : '#ea580c';
+  const data = DASHBOARD_DATA[period];
 
   const bentoItems = [
     {
-      label: 'Insights',
+      label: 'Revenue · ' + data.kpis[0].delta,
       title: 'Analytics',
-      description: 'Track customer orders, WhatsApp DM volume, and conversion trends in real time.',
+      description: `${data.kpis[1].value} orders processed · ${data.kpis[2].value} avg. order value (${data.range.replace('â€“', '–')}).`,
       visual: 'analytics' as const,
     },
     {
-      label: 'Overview',
+      label: 'Owner View · ' + data.kpis[0].value,
       title: 'Dashboard',
-      description: 'Centralized owner view of weekly revenue, stock alerts, and fulfillment status.',
+      description: `${data.kpis[3].value} auto-fulfilled · ${data.health[0].pct}% stocked · ${data.health[1].pct}% CSAT.`,
       visual: 'dashboard' as const,
     },
     {
-      label: 'Teamwork',
+      label: 'Channels · Live Feed',
       title: 'Collaboration',
-      description: 'Shared launch docs, live feedback cursors, and instant client handoffs.',
+      description: `WhatsApp ${data.channels[0].pct}% (${data.channels[0].count}) · Instagram ${data.channels[1].pct}% (${data.channels[1].count}) · Website ${data.channels[2].pct}% · Walk-in ${data.channels[3].pct}%.`,
       visual: 'collaboration' as const,
       colSpan: 2,
       rowSpan: 2,
     },
     {
-      label: 'Efficiency',
+      label: 'Pipeline Active',
       title: 'Automation',
-      description: 'From order DM to stock check, confirmation, and auto-generated reports.',
+      description: 'Order DM → Stock Check → UPI Confirmation → Instant Report #MW-4092 synced to Sheets & WhatsApp.',
       visual: 'automation' as const,
       colSpan: 2,
       rowSpan: 2,
     },
     {
-      label: 'Connectivity',
+      label: 'Connected Apps',
       title: 'Integration',
-      description: 'WhatsApp, Instagram, Sheets, GitHub, and payment webhooks wired into one hub.',
+      description: 'WhatsApp, Instagram DMs, Google Sheets, GitHub & UPI webhooks wired into one hub.',
       visual: 'integration' as const,
     },
     {
-      label: 'Protection',
+      label: 'SLA Health · ' + data.health[3].pct + '%',
       title: 'Security',
-      description: 'Server-side API keys, environment isolation, and guarded production endpoints.',
+      description: 'Server-side API keys, environment isolation & real-time low-stock alerts.',
       visual: 'security' as const,
     },
   ];
 
   return (
     <section id="automation" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto">
-      <AnimatedContent distance={48} duration={0.8} blur={5} stagger={0.08} className="mb-12">
-        <span className="sah-label mb-3">// WORKFLOW AUTOMATION</span>
-        <h2 className="sah-h2 max-w-4xl">
-          I Automate <span className="text-[var(--ink-soft)]/55">The Busywork</span> So You Can
-          Focus on <span className="text-[var(--accent)]">Growth.</span>
-        </h2>
-        <p className="text-sm text-[var(--ink-soft)] mt-3 max-w-2xl">
-          Move your cursor across the cards to inspect each pipeline module, scrub the live curve,
-          or click any card to trigger a ripple and replay its workflow animation.
-        </p>
+      <AnimatedContent distance={48} duration={0.8} blur={5} stagger={0.08} className="mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span className="sah-label mb-3">// WORKFLOW AUTOMATION &amp; LIVE DASHBOARD</span>
+            <h2 className="sah-h2 max-w-4xl">
+              I Automate <span className="text-[var(--ink-soft)]/55">The Busywork</span> So You Can
+              Focus on <span className="text-[var(--accent)]">Growth.</span>
+            </h2>
+            <p className="text-sm text-[var(--ink-soft)] mt-3 max-w-2xl">
+              Interactive owner view (Madly Retail &amp; Wholesale sample dataset). Hover across the
+              cards, scrub the curve, or click any tile to replay its workflow animation.
+            </p>
+          </div>
+          <div className="inline-flex p-1 rounded-full bg-[var(--card)] border border-[var(--line)] shrink-0 w-fit">
+            {([['this', 'This Month'], ['last', 'Last Month']] as const).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => setPeriod(id)}
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                  period === id ? 'bg-[var(--accent)] text-white' : 'text-[var(--ink-soft)]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
       </AnimatedContent>
 
       <MagicBento
@@ -232,15 +250,30 @@ export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ the
         intro={true}
       />
 
-      {/* Bridge Pill */}
-      <div className="flex flex-col items-center mt-10">
-        <div className="w-[2px] h-8 bg-[var(--accent)]/50" />
-        <a
-          href="#dashboard-showcase"
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--accent-soft)] border border-[var(--accent)]/40 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--accent-ink)] hover:scale-105 transition-transform"
-        >
-          Feeds Directly Into Live Owner View <ArrowDown className="w-3.5 h-3.5" />
-        </a>
+      {/* Compact Unified KPI & Channel Strip (merged from legacy DashboardShowcase) */}
+      <div className="mt-5 rounded-[22px] bg-[var(--card)] border border-[var(--line)] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {data.kpis.map((k) => (
+            <div key={k.label} className="flex items-baseline gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-soft)]">
+                {k.label}
+              </span>
+              <span className="font-head font-extrabold text-base text-[var(--ink)]">{k.value}</span>
+              <span className="font-mono text-[10px] font-bold text-emerald-500">{k.delta}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+          {data.channels.map((c) => (
+            <span
+              key={c.name}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg)] border border-[var(--line)] text-[var(--ink-soft)]"
+            >
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: c.color }} />
+              {c.name} <strong className="text-[var(--ink)]">{c.pct}%</strong>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
