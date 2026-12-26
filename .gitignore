@@ -1,0 +1,9 @@
+node_modules
+dist
+_assets_extracted
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+Thumbs.db
