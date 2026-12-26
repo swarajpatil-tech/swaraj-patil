@@ -23,19 +23,28 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0b1022;           /* Deep indigo */
-  --bg-alt: #0f1730;
-  --card: #131c38;
-  --ink: #f4efe6;
-  --ink-soft: #a5b4cf;
-  --line: #233258;
-  --accent: #2dd4bf;       /* Sahyadri night teal */
-  --accent-2: #fbbf24;     /* Campfire amber */
-  --accent-soft: rgba(45, 212, 191, 0.14);
-  --accent-ink: #5eead4;
-  --hill-1: #0d3b44;       /* Teal hills */
-  --hill-2: #092a32;
-  --hill-3: #061d23;
+  --bg: #060608;           /* React Bits deep obsidian */
+  --bg-alt: #0c0c10;       /* Subtle elevated band */
+  --card: #141318;         /* Matte charcoal bento surface */
+  --ink: #fafafa;          /* Crisp pure white */
+  --ink-soft: #a1a1aa;     /* Neutral zinc muted text */
+  --line: rgba(255, 255, 255, 0.08); /* Hairline border */
+  --accent: #8b5cf6;       /* Electric violet */
+  --accent-2: #a78bfa;     /* Soft lavender highlight */
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-ink: #c4b5fd;
+  --hill-1: #181622;
+  --hill-2: #111018;
+  --hill-3: #09090d;
+}
+
+:root[data-theme='dark'] .sah-label {
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.08);
+}
+
+:root[data-theme='dark'] [class*='bg-[var(--card)]'] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 44px -26px rgba(0, 0, 0, 0.9);
 }
 
 html {

@@ -118,7 +118,7 @@ export const ModelShowcaseSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
           style={{
             background:
               theme === 'dark'
-                ? `radial-gradient(circle at 50% 40%, ${active.accent}22 0%, rgba(15,15,24,0.92) 55%, #09090f 100%)`
+                ? `radial-gradient(circle at 50% 42%, ${active.accent}1f 0%, #0e0e13 55%, #060608 100%)`
                 : `radial-gradient(circle at 50% 40%, ${active.accent}1f 0%, #f5f2ed 60%, #eae3d8 100%)`,
           }}
         >

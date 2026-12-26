@@ -154,7 +154,7 @@ export const StackMarqueeStrip: React.FC = () => (
 
 /** 2. Workflow Automation Bento (MagicBento) + Bridge into Live Owner View */
 export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'dark' }) => {
-  const glowColor = theme === 'dark' ? '#2dd4bf' : '#ea580c';
+  const glowColor = theme === 'dark' ? '#8b5cf6' : '#ea580c';
 
   const bentoItems = [
     {

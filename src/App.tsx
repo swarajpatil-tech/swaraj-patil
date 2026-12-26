@@ -70,7 +70,7 @@ export function App() {
           parallaxOn
           hideDefaultCursor
           cursorColor="#ffffff"
-          cursorColorOnTarget="#ea580c"
+          cursorColorOnTarget={theme === 'dark' ? '#a78bfa' : '#ea580c'}
           clickEffect
           showLabel
         />
@@ -79,10 +79,10 @@ export function App() {
         <StaggeredMenu
           position="right"
           isFixed
-          colors={['#ea580c', '#3b1638']}
-          accentColor="#ea580c"
-          menuButtonColor={theme === 'dark' || overHero ? '#ffffff' : '#1d1020'}
-          openMenuButtonColor="#1d1020"
+          colors={theme === 'dark' ? ['#8b5cf6', '#141318'] : ['#ea580c', '#3b1638']}
+          accentColor={theme === 'dark' ? '#8b5cf6' : '#ea580c'}
+          menuButtonColor={theme === 'dark' ? '#ffffff' : '#1d1020'}
+          openMenuButtonColor={theme === 'dark' ? '#fafafa' : '#1d1020'}
           items={MENU_ITEMS}
           socialItems={SOCIAL_ITEMS}
           displaySocials
