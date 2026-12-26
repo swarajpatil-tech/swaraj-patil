@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDown,
@@ -15,10 +15,10 @@ import {
   Sparkles,
   Terminal,
   TrendingUp,
-  Zap,
 } from 'lucide-react';
 import { PROFILE } from '@/data/portfolio';
 import AnimatedContent from '@/components/AnimatedContent';
+import MagicBento from '@/components/MagicBento';
 
 const STACK_STRIP = [
   { title: 'Three.js 3D Spatial WebGL', tag: '3D Engine' },
@@ -117,8 +117,6 @@ const ADDONS = [
   { id: 'perf', label: 'Performance Audit & Optimization', days: 2 },
 ];
 
-const SYNC_TOOLS = ['whatsapp', 'instagram', 'sheets', 'payments'];
-
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -154,14 +152,52 @@ export const StackMarqueeStrip: React.FC = () => (
   </div>
 );
 
-/** 2. Workflow Automation Bento + Bridge into Live Owner View */
-export const AutomationShowcase: React.FC = () => {
-  const [syncIdx, setSyncIdx] = useState(0);
+/** 2. Workflow Automation Bento (MagicBento) + Bridge into Live Owner View */
+export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'dark' }) => {
+  const glowColor = theme === 'dark' ? '#2dd4bf' : '#ea580c';
 
-  useEffect(() => {
-    const id = window.setInterval(() => setSyncIdx((i) => (i + 1) % SYNC_TOOLS.length), 1900);
-    return () => window.clearInterval(id);
-  }, []);
+  const bentoItems = [
+    {
+      label: 'Insights',
+      title: 'Analytics',
+      description: 'Track customer orders, WhatsApp DM volume, and conversion trends in real time.',
+      visual: 'analytics' as const,
+    },
+    {
+      label: 'Overview',
+      title: 'Dashboard',
+      description: 'Centralized owner view of weekly revenue, stock alerts, and fulfillment status.',
+      visual: 'dashboard' as const,
+    },
+    {
+      label: 'Teamwork',
+      title: 'Collaboration',
+      description: 'Shared launch docs, live feedback cursors, and instant client handoffs.',
+      visual: 'collaboration' as const,
+      colSpan: 2,
+      rowSpan: 2,
+    },
+    {
+      label: 'Efficiency',
+      title: 'Automation',
+      description: 'From order DM to stock check, confirmation, and auto-generated reports.',
+      visual: 'automation' as const,
+      colSpan: 2,
+      rowSpan: 2,
+    },
+    {
+      label: 'Connectivity',
+      title: 'Integration',
+      description: 'WhatsApp, Instagram, Sheets, GitHub, and payment webhooks wired into one hub.',
+      visual: 'integration' as const,
+    },
+    {
+      label: 'Protection',
+      title: 'Security',
+      description: 'Server-side API keys, environment isolation, and guarded production endpoints.',
+      visual: 'security' as const,
+    },
+  ];
 
   return (
     <section id="automation" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto">
@@ -171,136 +207,33 @@ export const AutomationShowcase: React.FC = () => {
           I Automate <span className="text-[var(--ink-soft)]/55">The Busywork</span> So You Can
           Focus on <span className="text-[var(--accent)]">Growth.</span>
         </h2>
+        <p className="text-sm text-[var(--ink-soft)] mt-3 max-w-2xl">
+          Move your cursor across the cards to inspect each pipeline module, scrub the live curve,
+          or click any card to trigger a ripple and replay its workflow animation.
+        </p>
       </AnimatedContent>
 
-      <AnimatedContent distance={54} duration={0.85} tilt={5} stagger={0.1} className="grid lg:grid-cols-2 gap-5">
-        {/* Top Wide Pipeline Card */}
-        <div className="lg:col-span-2 rounded-[26px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-8 shadow-sm">
-          <div className="grid md:grid-cols-[1fr_auto_1fr] items-center gap-6 py-4 mb-6 rounded-2xl bg-[var(--bg-alt)]/70 border border-[var(--line)] px-5">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              {['Order DM', 'Stock Check', 'UPI Ping', 'Inquiry', 'Lead'].map((label) => (
-                <span
-                  key={label}
-                  className="px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--line)] font-mono text-[10px] font-semibold text-[var(--ink)]"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="px-5 py-3 rounded-2xl bg-[var(--accent)] text-white font-mono text-xs font-bold tracking-wider shadow-lg shadow-orange-500/25 flex items-center gap-2">
-                <Zap className="w-4 h-4" /> SWARAJ HUB &gt;
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
-              {['REPORT #288', 'REPORT #163', 'REPORT #614'].map((rep) => (
-                <div
-                  key={rep}
-                  className="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] font-mono text-[10px] text-[var(--ink)]"
-                >
-                  <span className="text-[var(--accent)] font-bold">â—</span> {rep}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-head font-bold text-xl text-[var(--ink)] mb-1.5">
-                From Manual Requests to Automated Flow
-              </h3>
-              <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
-                Orders, messages, and updates that used to mean copy-pasting between apps now move
-                through one connected system automatically.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-head font-bold text-xl text-[var(--ink)] mb-1.5">
-                Reports That Write Themselves
-              </h3>
-              <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
-                Stock levels, order summaries, and client updates generate on their own, so youâ€™re
-                not building spreadsheets by hand every week.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom-Left: Connected Tools */}
-        <div className="rounded-[26px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-5">
-              <div className="grid grid-cols-2 gap-2 flex-1">
-                {['WhatsApp', 'Instagram', 'Sheets', 'Payments'].map((tool, i) => (
-                  <div
-                    key={tool}
-                    className={`px-3 py-2.5 rounded-xl border font-mono text-xs font-semibold text-center transition-all ${
-                      i === syncIdx
-                        ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
-                        : 'bg-[var(--bg-alt)] text-[var(--ink)] border-[var(--line)]'
-                    }`}
-                  >
-                    {tool}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)] font-mono text-[10px] font-bold mb-4">
-              â— syncing Â· {SYNC_TOOLS[syncIdx]}
-            </div>
-            <h3 className="font-head font-bold text-xl text-[var(--ink)] mb-1.5">
-              Connects the Tools You Already Use
-            </h3>
-            <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
-              WhatsApp orders, Instagram DMs, Google Sheets, and payment confirmations â€” wired into
-              one system instead of five separate habits.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom-Right: Time Saved Curve */}
-        <div className="rounded-[26px] bg-[var(--card)] border border-[var(--line)] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--ink-soft)]">
-                Forecast Impact
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-mono text-[11px] font-bold">
-                pred +700%
-              </span>
-            </div>
-            <svg viewBox="0 0 360 110" className="w-full h-28 mb-4">
-              <defs>
-                <linearGradient id="autoArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <line x1="220" y1="8" x2="220" y2="104" stroke="var(--line)" strokeDasharray="4 4" />
-              <path
-                d="M10,98 Q90,94 150,76 T260,36 T350,12 L350,104 L10,104 Z"
-                fill="url(#autoArea)"
-              />
-              <path
-                d="M10,98 Q90,94 150,76 T260,36 T350,12"
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
-            <h3 className="font-head font-bold text-xl text-[var(--ink)] mb-1.5">
-              See the Time You Get Back
-            </h3>
-            <p className="text-sm text-[var(--ink-soft)] leading-relaxed">
-              A running view of hours saved as repetitive tasks move from manual to automatic.
-            </p>
-          </div>
-        </div>
-      </AnimatedContent>
+      <MagicBento
+        items={bentoItems}
+        columns={4}
+        rowHeight={200}
+        gap={14}
+        radius={22}
+        theme={theme}
+        glowColor={glowColor}
+        enableBorderGlow={true}
+        enableSpotlight={true}
+        spotlightRadius={300}
+        enableStars={true}
+        particleCount={18}
+        enableTilt={true}
+        enableMagnetism={true}
+        clickEffect={true}
+        intro={true}
+      />
 
       {/* Bridge Pill */}
-      <div className="flex flex-col items-center mt-8">
+      <div className="flex flex-col items-center mt-10">
         <div className="w-[2px] h-8 bg-[var(--accent)]/50" />
         <a
           href="#dashboard-showcase"

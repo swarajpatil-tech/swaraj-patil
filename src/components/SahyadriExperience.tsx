@@ -459,8 +459,8 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
 
       <GuitarStringDivider noteFreq={196.0} noteLabel="G3" soundEnabled={soundEnabled} />
 
-      {/* Workflow Automation Bento & Live Owner Dashboard (from swarajpatil1.netlify.app) */}
-      <AutomationShowcase />
+      {/* Workflow Automation MagicBento & Live Owner Dashboard (from swarajpatil1.netlify.app) */}
+      <AutomationShowcase theme={theme} />
       <DashboardShowcase />
 
       {/* // 05 â€” ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
