@@ -4,7 +4,7 @@ import { ArrowRight, MessageCircle, Moon, Sparkles, Sun, Volume2, VolumeX } from
 import ScrollExpand from '@/components/ScrollExpand';
 import StaggeredMenu from '@/components/StaggeredMenu';
 import { IntroRipple } from '@/components/IntroRipple';
-import { CustomCursor } from '@/components/CustomCursor';
+import TargetCursor from '@/components/TargetCursor';
 import { MagneticButton } from '@/components/MagneticButton';
 import { SahyadriExperience } from '@/components/SahyadriExperience';
 import { SwarajCopilotBot } from '@/components/SwarajCopilotBot';
@@ -63,7 +63,17 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen relative">
         {!introDone && <IntroRipple onDone={() => setIntroDone(true)} />}
-        <CustomCursor />
+        <TargetCursor
+          targetSelector="a, button, .cursor-target, [role='button']"
+          spinDuration={2}
+          hoverDuration={0.2}
+          parallaxOn
+          hideDefaultCursor
+          cursorColor="#ffffff"
+          cursorColorOnTarget="#ea580c"
+          clickEffect
+          showLabel
+        />
 
         {/* Installed @react-bits StaggeredMenu (saffron & plum, right side, fixed!) */}
         <StaggeredMenu
