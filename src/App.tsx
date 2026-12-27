@@ -77,7 +77,7 @@ export function App() {
           displaySocials
           displayItemNumbering
           closeOnClickAway
-          logoUrl="./images/swaraj-patil-nashik.webp"
+          logoUrl="./images/swaraj-logo.png"
         />
 
         <PullCordToggle
