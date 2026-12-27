@@ -77,7 +77,7 @@ export const PROFILE = {
   availability: 'Available for Freelance',
   credentialsHighlight: [
     'Trinity Certified Acoustic Guitarist',
-    'Grade B â€” Intermediate Drawing Exam',
+    'Grade B — Intermediate Drawing Exam',
     'Godavari Conclave Exhibitor (Hon. Collector, Nashik)',
     'AI & Technical Excellence Distinction, 2026',
   ],
@@ -100,7 +100,7 @@ export const SERVICES: ServiceItem[] = [
     title: 'AI & Workflow Automation',
     subtitle: 'Connected Business Systems',
     description:
-      'Turn repetitive manual work â€” WhatsApp orders, stock checks, confirmations, and reporting â€” into reliable, automated digital pipelines.',
+      'Turn repetitive manual work — WhatsApp orders, stock checks, confirmations, and reporting — into reliable, automated digital pipelines.',
     gradient: 'from-[#29B6D8] via-[#137A96] to-[#0B2C38]',
     accent: '#29B6D8',
     highlights: ['Automated WhatsApp ordering', 'Embedded AI chat assistants', 'Serverless Netlify + Node'],
@@ -184,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Input', value: 'Voice+Chat' },
       { label: 'Vision', value: 'Scanning' },
     ],
-    liveNote: 'Featured AI invention build â€” desktop & web companion showcase.',
+    liveNote: 'Featured AI invention build — desktop & web companion showcase.',
   },
   {
     id: 'physica360',
@@ -197,13 +197,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'Interactive WebGL2 3D physics, anatomy & engineering lab with AI 3D Studio.',
     summary:
-      'Interactive WebGL2 3D model explainer and lab for physics, anatomy, space, and engineering â€” orbit, dissect, and simulate 34+ curated 3D models with live sliders, GSAP camera flights, or generate custom 3D apparatuses with Gemini AI.',
+      'Interactive WebGL2 3D model explainer and lab for physics, anatomy, space, and engineering — orbit, dissect, and simulate 34+ curated 3D models with live sliders, GSAP camera flights, or generate custom 3D apparatuses with Gemini AI.',
     objective:
-      'Make complex science and engineering concepts tangible for Class 8â€“12 students, educators, and institutes directly in the browser.',
+      'Make complex science and engineering concepts tangible for Class 8–12 students, educators, and institutes directly in the browser.',
     intervention: [
       '34+ curated interactive 3D models with WebGL2 + UnrealBloomPass & cutaway views',
       '2-stage Gemini AI 3D Studio for prompt-to-Three.js synthesis with GLB export',
-      'Student Build Lab with 15 working models, â‚¹ parts lists, and viva Q&A',
+      'Student Build Lab with 15 working models, ₹ parts lists, and viva Q&A',
       'Planetary Gravity & Multi-Bounce Simulator (Moon, Mars, Earth, Jupiter)',
     ],
     stack: ['Three.js', 'WebGL2', 'GSAP', 'Gemini AI', 'GLB Export'],
@@ -231,13 +231,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: '100% browser-local Gemini AI watermark remover with Magic Eraser synthesis.',
     summary:
-      'Zero-upload, on-device Gemini AI watermark remover using HTML5 Canvas reverse-alpha guidance, texture-preserving exemplar patch synthesis, and a locked 6px outline eraser â€” processing images in under 60ms at full resolution.',
+      'Zero-upload, on-device Gemini AI watermark remover using HTML5 Canvas reverse-alpha guidance, texture-preserving exemplar patch synthesis, and a locked 6px outline eraser — processing images in under 60ms at full resolution.',
     objective:
       'Give creators and designers fast, lossless AI watermark cleanup with complete privacy and zero cloud uploads.',
     intervention: [
-      'Multi-scale corner snap (48pxâ€“128px) with 2-pass reverse-alpha guide & 6px lock',
+      'Multi-scale corner snap (48px–128px) with 2-pass reverse-alpha guide & 6px lock',
       '100% local processing in <60ms across JPG, PNG, WebP, batch ZIP & Video Beta',
-      '4Ã— Corner Pixel Loupe, clipboard paste & Google Cloud History',
+      '4× Corner Pixel Loupe, clipboard paste & Google Cloud History',
       'Companion Chrome Extension (Manifest V3), Userscript, CLI & AI Agent SKILL.md',
     ],
     stack: ['HTML5 Canvas', 'TypeScript', 'Image Processing', 'Chrome MV3', 'Zero-Upload'],
@@ -265,7 +265,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'AI-generated, CTR-optimized YouTube thumbnail marketplace for creators.',
     summary:
-      'Premium marketplace for pre-made and custom 4K AI-generated YouTube thumbnails across Gaming, Finance, Tech, AI, Education, Vlogs, and Business â€” rated 4.9/5 by 100+ happy creators.',
+      'Premium marketplace for pre-made and custom 4K AI-generated YouTube thumbnails across Gaming, Finance, Tech, AI, Education, Vlogs, and Business — rated 4.9/5 by 100+ happy creators.',
     objective:
       'Let video creators discover, preview, and order scroll-stopping thumbnails in seconds with direct social ordering.',
     intervention: [
@@ -291,13 +291,13 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'nees1-live',
     index: '05',
-    title: 'NEES1 â€” New Era English School',
+    title: 'NEES1 — New Era English School',
     shortTitle: 'NEES1 School',
     watermark: 'ACADEMIA',
     category: 'Websites',
     status: 'Client Work',
     year: '2026',
-    tagline: 'Official website for New Era English School, Nashik (Nurseryâ€“Grade X, SSC).',
+    tagline: 'Official website for New Era English School, Nashik (Nursery–Grade X, SSC).',
     summary:
       'Official institutional website for New Era English School in Govind Nagar, Nashik (1,500+ students, Maharashtra State Board SSC), combining modern technology with Bharatiya Sanskriti values.',
     objective:
@@ -314,7 +314,7 @@ export const PROJECTS: ProjectItem[] = [
     glowGradient: 'radial-gradient(circle at 55% 45%, rgba(242,100,48,0.34), rgba(145,58,18,0.14) 50%, transparent 75%)',
     metrics: [
       { label: 'Students', value: '1,500+' },
-      { label: 'Classes', value: 'Nurâ€“X' },
+      { label: 'Classes', value: 'Nur–X' },
       { label: 'Board', value: 'SSC' },
       { label: 'City', value: 'Nashik' },
     ],
@@ -337,7 +337,7 @@ export const PROJECTS: ProjectItem[] = [
     objective:
       'Build trust for aspiring traders in Nashik with clear course tracks, live market hours practice, and instant demo-class booking.',
     intervention: [
-      'Multilingual UI switcher supporting English, Hindi (à¤¹à¤¿à¤‚), and Marathi (à¤®à¤°à¤¾)',
+      'Multilingual UI switcher supporting English, Hindi (हिं), and Marathi (मरा)',
       '3 structured course tracks: Foundation, Technical/Fundamental & Options',
       'Free demo class reservation, topic ticker & 200+ alumni WhatsApp community',
       'Direct phone, Google Maps directions & market-risk disclaimer footer',
@@ -371,7 +371,7 @@ export const PROJECTS: ProjectItem[] = [
     objective:
       'Establish Fortune-100 executive credibility across North America, New York, and London with clear consulting practices and talent engagement CTAs.',
     intervention: [
-      'Interactive 7-stage ERP Consulting Practice roadmap (01 Discovery â†’ 07 Live & Beyond)',
+      'Interactive 7-stage ERP Consulting Practice roadmap (01 Discovery → 07 Live & Beyond)',
       'Delivery Triad model & 8-Point Candidate Evaluation Rubric showcase',
       'Digital Solutions & Platform Engineering telemetry readout + industry verticals',
       'IT Advisory contract re-evaluation, FAQ accordion & Frisco HQ map inquiry form',
@@ -401,13 +401,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: '18-acre, 101-plot weekend hill estate concept in Igatpuri with SVG masterplan.',
     summary:
-      'Hand-written concept website for Unicus Real Estate â€” an 18-acre, 101-plot gated weekend-home development in the Sahyadri hills near Igatpuri (0.6 km from Camel Valley Point) featuring a tappable SVG masterplan.',
+      'Hand-written concept website for Unicus Real Estate — an 18-acre, 101-plot gated weekend-home development in the Sahyadri hills near Igatpuri (0.6 km from Camel Valley Point) featuring a tappable SVG masterplan.',
     objective:
       'Give Mumbai and Nashik buyers an atmospheric, serene hill-estate browsing experience with interactive plot inspection and direct WhatsApp site-visit booking.',
     intervention: [
       'Hand-written HTML/CSS/JS with zero bloat and fast mobile performance',
       'Tappable interactive SVG masterplan showing Available, Reserved & Booked plots',
-      '4 plot size tiers (2,500â€“5,000 sq ft) with instant WhatsApp enquiry',
+      '4 plot size tiers (2,500–5,000 sq ft) with instant WhatsApp enquiry',
       'Sahyadri regional photo gallery and transparent concept-proposal framing',
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Interactive SVG', 'WhatsApp API'],
@@ -417,7 +417,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'Estate', value: '18 Acres' },
       { label: 'NA Plots', value: '101' },
-      { label: 'Plot Sizes', value: '2.5â€“5k' },
+      { label: 'Plot Sizes', value: '2.5–5k' },
       { label: 'Landmark', value: '0.6 km' },
     ],
     liveUrl: 'https://swarajpatil-tech.github.io/unicus-estate/',
@@ -435,14 +435,14 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: '39 self-contained demo websites built for small businesses across Nashik.',
     summary:
-      'A curated open-source collection of 39 working, single-file HTML/CSS/JS demo websites crafted for local Nashik businesses that had no website or a broken bio link â€” spanning CAs, advocates, dental & physio clinics, architects, gyms, and coaching academies.',
+      'A curated open-source collection of 39 working, single-file HTML/CSS/JS demo websites crafted for local Nashik businesses that had no website or a broken bio link — spanning CAs, advocates, dental & physio clinics, architects, gyms, and coaching academies.',
     objective:
       'Show local Nashik business owners what a real, fast, tailored web presence looks like with zero templates and zero framework overhead.',
     intervention: [
       '39 individual self-contained business sites under demos/<slug>/index.html',
       'Filterable gallery index powered by manifest.json metadata',
       'Covers CAs, advocates, dentists, architects, gyms, event planners & UPSC/MPSC academies',
-      'Zero build step, zero dependencies â€” hosted cleanly on GitHub Pages',
+      'Zero build step, zero dependencies — hosted cleanly on GitHub Pages',
     ],
     stack: ['HTML5', 'CSS3', 'JavaScript', 'GitHub Pages', 'manifest.json'],
     image: './images/hero-nashik-demos.svg',
@@ -470,7 +470,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'Dark & gold luxury wholesale storefront with tiered volume discounts.',
     summary:
-      'A high-trust B2B wholesale store spanning luxury watches, executive gift sets, streetwear, and art prints â€” engineered with tiered volume pricing and a frictionless WhatsApp checkout flow.',
+      'A high-trust B2B wholesale store spanning luxury watches, executive gift sets, streetwear, and art prints — engineered with tiered volume pricing and a frictionless WhatsApp checkout flow.',
     objective:
       'Give wholesale buyers a luxury editorial browsing experience while eliminating slow multi-step checkouts with instant bulk pricing and direct WhatsApp ordering.',
     intervention: [
@@ -504,7 +504,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'Museum-grade horology showcase inspired by Swiss haute watchmaking.',
     summary:
-      'An editorial luxury timepiece experience crafted for MONARCH â€” showcasing caliber architecture, atelier storytelling, ambient gold lighting, and private salon allocation cues.',
+      'An editorial luxury timepiece experience crafted for MONARCH — showcasing caliber architecture, atelier storytelling, ambient gold lighting, and private salon allocation cues.',
     objective:
       'Elevate a product page into an unforgettable tactile ritual where every scroll feels like inspecting a mechanical masterpiece.',
     intervention: [
@@ -538,7 +538,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'Hardware-grade product showcase & interactive web suite tools.',
     summary:
-      'A sleek suite of modern web experiences and precision hardware-inspired showcases â€” featuring dual-node acoustic visuals, interactive tuners, spec benchmarks, and embedded AI assistant triggers.',
+      'A sleek suite of modern web experiences and precision hardware-inspired showcases — featuring dual-node acoustic visuals, interactive tuners, spec benchmarks, and embedded AI assistant triggers.',
     objective:
       'Prove how indie web builds can rival flagship hardware launch pages in clarity, speed, and polish.',
     intervention: [
@@ -553,7 +553,7 @@ export const PROJECTS: ProjectItem[] = [
     glowGradient: 'radial-gradient(circle at 55% 45%, rgba(160,180,205,0.28), rgba(70,82,102,0.12) 48%, transparent 75%)',
     metrics: [
       { label: 'Driver Spec', value: '11.4mm' },
-      { label: 'Phase Sync', value: 'Â±0.6ms' },
+      { label: 'Phase Sync', value: '±0.6ms' },
       { label: 'AI Trigger', value: 'Built-In' },
       { label: 'Layout Style', value: 'Flagship' },
     ],
@@ -572,7 +572,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: '3D browser tennis game with MediaPipe hand-tracking & Pocket Racket.',
     summary:
-      'An ambitious 3D browser tennis game built with React, Three.js, and MediaPipe hand-tracking â€” playable via webcam gestures, mouse, or keyboard, complete with a "Pocket Racket" phone controller concept.',
+      'An ambitious 3D browser tennis game built with React, Three.js, and MediaPipe hand-tracking — playable via webcam gestures, mouse, or keyboard, complete with a "Pocket Racket" phone controller concept.',
     objective:
       'Push browser interactivity beyond static sites by merging real-time computer vision, physics, and 3D WebGL inside a zero-install webpage.',
     intervention: [
@@ -591,7 +591,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: '3D Engine', value: 'Three.js' },
       { label: 'Status', value: 'Deploying' },
     ],
-    liveNote: 'Currently in deployment â€” live playable URL coming soon.',
+    liveNote: 'Currently in deployment — live playable URL coming soon.',
   },
   {
     id: 'sandeeps-music-academy',
@@ -604,7 +604,7 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     tagline: 'Media-rich website for a two-branch music academy in Nashik.',
     summary:
-      'A client site currently in progress for a two-branch music academy in Nashik â€” built to feel rhythmic and alive with student reels, performance photo galleries, and an interactive fee/plan estimator.',
+      'A client site currently in progress for a two-branch music academy in Nashik — built to feel rhythmic and alive with student reels, performance photo galleries, and an interactive fee/plan estimator.',
     objective:
       'Help students and parents explore courses, hear real academy energy, and estimate class fees effortlessly before visiting a branch.',
     intervention: [
@@ -623,46 +623,46 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Media', value: 'Reels+Pics' },
       { label: 'Stage', value: 'In Build' },
     ],
-    liveNote: 'Client project actively in progress â€” live URL coming soon.',
+    liveNote: 'Client project actively in progress — live URL coming soon.',
   },
 ];
 
 export const CREDENTIALS: CredentialItem[] = [
   {
     id: 'godavari',
-    title: 'The Godavari Impact & Investment Conclave â€” Key Recognition',
-    issuer: 'Godavari Foundation Â· Nashik District Administration Â· Kumbhathon & CSRBOX',
+    title: 'The Godavari Impact & Investment Conclave — Key Recognition',
+    issuer: 'Godavari Foundation · Nashik District Administration · Kumbhathon & CSRBOX',
     date: '24 February 2026',
     featured: true,
     badge: 'MAIN RECOGNITION',
     description:
-      'Exhibited innovation and presented directly to Hon. Shri. Ayush Prasad, Collector & District Magistrate, Nashik â€” recognized for commitment to service, technology stewardship, and local impact.',
+      'Exhibited innovation and presented directly to Hon. Shri. Ayush Prasad, Collector & District Magistrate, Nashik — recognized for commitment to service, technology stewardship, and local impact.',
     image: './images/cert-godavari.webp',
   },
   {
     id: 'ai-odyssey',
-    title: 'AI & Technical Excellence â€” AI Odyssey (2025â€“26)',
-    issuer: 'New Era English School Â· AI Fest',
+    title: 'AI & Technical Excellence — AI Odyssey (2025–26)',
+    issuer: 'New Era English School · AI Fest',
     date: '17 February 2026',
     badge: 'AI DISTINCTION 2026',
     description:
-      'Recognized for participating in "AI Odyssey: Where Ideas Come Alive" â€” showcasing practical AI-driven thinking and technical execution.',
+      'Recognized for participating in "AI Odyssey: Where Ideas Come Alive" — showcasing practical AI-driven thinking and technical execution.',
     image: './images/cert-ai-odyssey.webp',
   },
   {
     id: 'eureka',
-    title: 'Eureka 2.0 AI Fest â€” Innovation Appreciation',
-    issuer: 'New Era English School Â· Powered by AI Fest',
+    title: 'Eureka 2.0 AI Fest — Innovation Appreciation',
+    issuer: 'New Era English School · Powered by AI Fest',
     date: '12 September 2025',
     badge: 'INNOVATION AWARD',
     description:
-      'Awarded Certificate of Appreciation at Eureka 2.0 Powered by AI Fest (2025â€“26) for creative AI innovation and project presentation.',
+      'Awarded Certificate of Appreciation at Eureka 2.0 Powered by AI Fest (2025–26) for creative AI innovation and project presentation.',
     image: './images/cert-eureka.webp',
   },
   {
     id: 'yip',
-    title: 'Young Indians Parliament (YIP) 2026 â€” Delegate',
-    issuer: 'Young Indians (Yi) Â· CII Â· City Level Round, Nashik',
+    title: 'Young Indians Parliament (YIP) 2026 — Delegate',
+    issuer: 'Young Indians (Yi) · CII · City Level Round, Nashik',
     date: '21 June 2026',
     badge: 'REFORMED DELEGATE',
     description:
@@ -677,7 +677,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Godavari Impact & Investment Conclave',
     category: 'Certificates',
     image: './images/cert-godavari.webp',
-    caption: 'Main Certificate â€” Presented innovation to the Collector & District Magistrate, Nashik (Feb 2026).',
+    caption: 'Main Certificate — Presented innovation to the Collector & District Magistrate, Nashik (Feb 2026).',
   },
   {
     id: 'gal-guitar',
@@ -726,20 +726,20 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'AI Odyssey Certificate (2026)',
     category: 'Certificates',
     image: './images/cert-ai-odyssey.webp',
-    caption: 'AI Odyssey: Where Ideas Come Alive â€” New Era English School.',
+    caption: 'AI Odyssey: Where Ideas Come Alive — New Era English School.',
   },
   {
     id: 'gal-eureka',
     title: 'Eureka 2.0 AI Fest Certificate',
     category: 'Certificates',
     image: './images/cert-eureka.webp',
-    caption: 'Eureka 2.0 Powered by AI Fest (2025â€“26) appreciation certificate.',
+    caption: 'Eureka 2.0 Powered by AI Fest (2025–26) appreciation certificate.',
   },
   {
     id: 'gal-yip',
     title: 'Young Indians Parliament 2026',
     category: 'Certificates',
     image: './images/cert-yip.webp',
-    caption: 'City Level Round Delegate, Nashik â€” Yi / CII.',
+    caption: 'City Level Round Delegate, Nashik — Yi / CII.',
   },
 ];

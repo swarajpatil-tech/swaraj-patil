@@ -50,7 +50,7 @@ function MarqueeGhost({ word }: { word: string }) {
           WebkitTextStroke: '1.5px var(--ink)',
         }}
       >
-        {word} Â· {word} Â· {word}
+        {word} · {word} · {word}
       </div>
     </div>
   );
@@ -83,7 +83,7 @@ function InViewGate({ children, heightClass = 'h-[460px]' }: { children: React.R
         children
       ) : (
         <div className="w-full h-full rounded-3xl bg-[var(--bg-alt)] border border-[var(--line)] flex items-center justify-center font-mono text-xs text-[var(--ink-soft)]">
-          Loading interactive 3Dâ€¦
+          Loading interactive 3D…
         </div>
       )}
     </div>
@@ -100,9 +100,14 @@ const fadeUp = {
 interface SahyadriExperienceProps {
   theme: 'light' | 'dark';
   soundEnabled: boolean;
+  onDoorChange?: (doorTitle: string | null) => void;
 }
 
-export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, soundEnabled }) => {
+export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({
+  theme,
+  soundEnabled,
+  onDoorChange,
+}) => {
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [inqName, setInqName] = useState('');
@@ -128,17 +133,17 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       {/* Production Stack & Creative Arsenal Marquee (from swarajpatil1.netlify.app) */}
       <StackMarqueeStrip />
 
-      {/* // 01 â€” ABOUT + REAL 3D LANYARD (Full unclipped view!) */}
+      {/* // 01 — ABOUT + REAL 3D LANYARD (Full unclipped view!) */}
       <section id="about" className="relative py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto overflow-visible">
         <MarqueeGhost word="ABOUT" />
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-          {/* Installed @react-bits Lanyard (real Three.js physics â€” full unclipped view!) */}
+          {/* Installed @react-bits Lanyard (real Three.js physics — full unclipped view!) */}
           <div className="lg:col-span-5">
             <InViewGate heightClass="h-[580px] sm:h-[660px]">
               <Suspense
                 fallback={
                   <div className="w-full h-full rounded-3xl bg-[var(--bg-alt)] flex items-center justify-center font-mono text-xs text-[var(--ink-soft)]">
-                    Loading 3D Lanyardâ€¦
+                    Loading 3D Lanyard…
                   </div>
                 }
               >
@@ -160,24 +165,24 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
               </Suspense>
             </InViewGate>
             <p className="text-center font-mono text-[11px] text-[var(--ink-soft)] mt-2">
-              â†³ drag, swing, stretch &amp; flip the full 3D lanyard
+              ↳ drag, swing, stretch &amp; flip the full 3D lanyard
             </p>
           </div>
 
           <AnimatedContent distance={54} duration={0.85} blur={6} tilt={6} stagger={0.07} className="lg:col-span-7 space-y-6">
-            <span className="sah-label">// 01 â€” ABOUT ME</span>
+            <span className="sah-label">// 01 — ABOUT ME</span>
             <h2 className="sah-h2">
               Code, design &amp; acoustic <span className="text-[var(--accent)]">guitar.</span>
             </h2>
             <p className="text-base text-[var(--ink-soft)] leading-[1.72] max-w-xl">
-              Iâ€™m <strong className="text-[var(--ink)]">{PROFILE.fullName}</strong> â€” a 16-year-old
+              I’m <strong className="text-[var(--ink)]">{PROFILE.fullName}</strong> — a 16-year-old
               Grade 10 student in Nashik, Maharashtra, India. Self-taught web developer, UI/UX
               designer, and AI agent developer. <strong className="text-[var(--ink)]">Trinity Certified
               acoustic guitarist</strong> and <strong className="text-[var(--ink)]">Grade B</strong> in
               the Intermediate Drawing Exam.
             </p>
             <p className="text-sm sm:text-base text-[var(--ink-soft)] leading-[1.7] max-w-xl">
-              I build mainly from a phone, with occasional laptop access â€” turning big ideas into
+              I build mainly from a phone, with occasional laptop access — turning big ideas into
               memorable sites and automations. Currently{' '}
               <strong className="text-[var(--accent)]">available for freelance work.</strong>
             </p>
@@ -223,13 +228,13 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
 
       <GuitarStringDivider noteFreq={110.0} noteLabel="A2" soundEnabled={soundEnabled} />
 
-      {/* // 02 â€” SERVICES (Cursor-Following Preview Image on Hover!) */}
+      {/* // 02 — SERVICES (Cursor-Following Preview Image on Hover!) */}
       <ServicesBuildSection />
 
       <GuitarStringDivider noteFreq={146.83} noteLabel="D3" soundEnabled={soundEnabled} />
 
       {/* Interactive Three-Door 3D Project Section (App Dev / Web Dev / AI & Automation Lab) */}
-      <ThreeDoorsSection theme={theme} />
+      <ThreeDoorsSection theme={theme} onDoorChange={onDoorChange} />
 
       <GuitarStringDivider noteFreq={196.0} noteLabel="G3" soundEnabled={soundEnabled} />
 
@@ -239,13 +244,13 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       {/* Interactive 3D Models Showcase (React Bits ModelViewer) */}
       <ModelShowcaseSection theme={theme} />
 
-      {/* // 05 â€” ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
+      {/* // 05 — ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
       <GuitarStringDivider noteFreq={246.94} noteLabel="B3" soundEnabled={soundEnabled} />
 
-      {/* // 06 â€” RECOGNITION */}
+      {/* // 06 — RECOGNITION */}
       <section id="recognition" className="py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto">
         <AnimatedContent distance={44} duration={0.8} blur={5} stagger={0.08}>
-          <span className="sah-label mb-3">// 05 â€” RECOGNITION</span>
+          <span className="sah-label mb-3">// 05 — RECOGNITION</span>
           <h2 className="sah-h2 mb-12">
             Honors &amp; <span className="text-[var(--accent)]">certificates.</span>
           </h2>
@@ -275,7 +280,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
           <div className="lg:col-span-6 p-8 flex flex-col justify-center space-y-4">
             <span className="font-mono text-xs font-bold text-[var(--accent)]">{mainCert.date}</span>
             <h3 className="font-head font-extrabold text-2xl sm:text-3xl text-[var(--ink)]">
-              Godavari Foundation â€” Key Certificate of Excellence
+              Godavari Foundation — Key Certificate of Excellence
             </h3>
             <p className="text-sm text-[var(--ink-soft)] leading-relaxed">{mainCert.description}</p>
             <div>
@@ -331,14 +336,14 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <ScopeEstimator />
       <SocialNarrative />
 
-      {/* // 07 â€” CONTACT + HUGE "SWARAJ" WORDMARK FOOTER */}
+      {/* // 07 — CONTACT + HUGE "SWARAJ" WORDMARK FOOTER */}
       <footer id="contact" className="relative bg-[#1a0818] text-white pt-24 pb-6 px-5 sm:px-8 overflow-hidden">
         <div className="max-w-[1220px] mx-auto text-center">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-300">
-            // 06 â€” CONTACT
+            // 06 — CONTACT
           </span>
           <h2 className="font-head font-extrabold text-[clamp(2.5rem,7vw,5rem)] leading-[0.98] mt-3 mb-8">
-            Letâ€™s build <span className="text-[#fb923c]">yours.</span>
+            Let’s build <span className="text-[#fb923c]">yours.</span>
           </h2>
 
           <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10">
@@ -412,13 +417,13 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
               type="submit"
               className="w-full py-3.5 rounded-full bg-[#ea580c] hover:bg-[#f97316] text-white font-bold text-sm transition-colors shadow-lg"
             >
-              Send Direct Inquiry via WhatsApp â†’
+              Send Direct Inquiry via WhatsApp →
             </button>
           </form>
 
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between text-xs text-white/55 mb-4">
-            <span>Â© 2026 {PROFILE.fullName} Â· Nashik, India</span>
-            <span>Code Ã— Guitar Â· Sahyadri Sessions</span>
+            <span>Â© 2026 {PROFILE.fullName} · Nashik, India</span>
+            <span>Code × Guitar · Sahyadri Sessions</span>
           </div>
 
           {/* Huge SWARAJ wordmark in the footer */}

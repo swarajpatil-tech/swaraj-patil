@@ -63,7 +63,7 @@ export const About: React.FC = () => {
         <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F26430] mb-3">
-              // 01 â€” ABOUT SWARAJ
+              // 01 — ABOUT SWARAJ
             </p>
             <h2 className="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] text-white">
               Young Builder.{' '}
@@ -71,7 +71,7 @@ export const About: React.FC = () => {
             </h2>
           </div>
           <p className="text-sm md:text-base text-[#F5EFEA]/65 max-w-md leading-relaxed">
-            Built with curiosity, design instinct, and AI-native speed â€” mostly right from a
+            Built with curiosity, design instinct, and AI-native speed — mostly right from a
             smartphone with occasional laptop access.
           </p>
         </div>
@@ -174,13 +174,13 @@ export const About: React.FC = () => {
           {/* Right: Editorial Bio & Story Pillars */}
           <div className="lg:col-span-6 space-y-6">
             <h3 className="font-syne font-bold text-2xl md:text-3xl text-white leading-snug">
-              Hi, Iâ€™m <span className="text-[#F26430]">{PROFILE.fullName}</span> â€” a Grade 10
+              Hi, I’m <span className="text-[#F26430]">{PROFILE.fullName}</span> — a Grade 10
               student from Nashik building websites &amp; AI tools that help real businesses win
               online.
             </h3>
 
             <p className="text-[#F5EFEA]/75 leading-relaxed">
-              Most businesses donâ€™t just need a â€œpretty pageâ€ â€” they need a digital presence that
+              Most businesses don’t just need a “pretty page” — they need a digital presence that
               builds instant confidence, automates repetitive work, and turns clicks into real
               customers. By combining modern web engineering, sharp UI/UX instincts, and AI-driven
               workflows, I deliver agency-grade digital products fast and thoughtfully.
@@ -210,7 +210,7 @@ export const About: React.FC = () => {
                 {
                   icon: Award,
                   title: 'Recognized Innovator',
-                  desc: 'Exhibited at the Godavari Conclave before Nashikâ€™s District Magistrate & Collector, plus AI Fest honors.',
+                  desc: 'Exhibited at the Godavari Conclave before Nashik’s District Magistrate & Collector, plus AI Fest honors.',
                   color: '#9E7BFF',
                 },
               ].map((item) => {

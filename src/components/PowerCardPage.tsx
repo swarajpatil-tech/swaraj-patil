@@ -95,14 +95,14 @@ export const PowerCardPage: React.FC<PowerCardPageProps> = ({ isOpen, onClose })
                 <Suspense
                   fallback={
                     <div className="w-[310px] h-[430px] rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center font-mono text-xs text-white/60">
-                      Loading HoloCard shaderâ€¦
+                      Loading HoloCard shader…
                     </div>
                   }
                 >
                   <HoloCard
                     image="./images/swaraj-guitar.webp"
                     backImage="./images/holo-back.svg"
-                    alt="Swaraj Patil â€” Full-Stack Creator Collectible Power Card"
+                    alt="Swaraj Patil — Full-Stack Creator Collectible Power Card"
                     preset={preset}
                     width={320}
                     radius={18}
@@ -116,7 +116,7 @@ export const PowerCardPage: React.FC<PowerCardPageProps> = ({ isOpen, onClose })
                   />
                 </Suspense>
                 <p className="mt-5 font-mono text-[11px] text-white/65 tracking-wide text-center">
-                  Move cursor to tilt Â· Click or press Enter to flip
+                  Move cursor to tilt · Click or press Enter to flip
                 </p>
               </motion.div>
 
@@ -130,7 +130,7 @@ export const PowerCardPage: React.FC<PowerCardPageProps> = ({ isOpen, onClose })
               >
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300 mb-3">
-                    Collector Edition Â· 2026
+                    Collector Edition · 2026
                   </span>
                   <h2 className="font-head font-extrabold text-4xl sm:text-6xl leading-[0.98] tracking-tight">
                     Swaraj <span className="text-amber-300">Patil</span>

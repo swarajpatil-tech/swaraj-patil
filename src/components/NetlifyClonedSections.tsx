@@ -33,7 +33,7 @@ const STACK_STRIP = [
 
 const DASHBOARD_DATA = {
   this: {
-    range: 'Oct 1 â€“ Oct 30, 2026',
+    range: 'Oct 1 – Oct 30, 2026',
     kpis: [
       { label: 'Total Revenue', value: '$18,420', delta: '+8.4%' },
       { label: 'Orders Processed', value: '312', delta: '+11.8%' },
@@ -62,7 +62,7 @@ const DASHBOARD_DATA = {
     ],
   },
   last: {
-    range: 'Sep 1 â€“ Sep 30, 2026',
+    range: 'Sep 1 – Sep 30, 2026',
     kpis: [
       { label: 'Total Revenue', value: '$16,990', delta: '+4.1%' },
       { label: 'Orders Processed', value: '279', delta: '+5.3%' },
@@ -157,7 +157,7 @@ export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ the
     {
       label: 'Revenue · ' + data.kpis[0].delta,
       title: 'Analytics',
-      description: `${data.kpis[1].value} orders processed · ${data.kpis[2].value} avg. order value (${data.range.replace('â€“', '–')}).`,
+      description: `${data.kpis[1].value} orders processed · ${data.kpis[2].value} avg. order value (${data.range.replace('–', '–')}).`,
       visual: 'analytics' as const,
     },
     {
@@ -325,11 +325,11 @@ export const DashboardShowcase: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--line)] font-mono text-[11px]">
             <div>
               <span className="font-bold text-[var(--ink)]">MADLY RETAIL &amp; WHOLESALE</span>
-              <span className="mx-2 text-[var(--ink-soft)]">Â·</span>
+              <span className="mx-2 text-[var(--ink-soft)]">·</span>
               <span className="text-[var(--ink-soft)]">{data.range}</span>
             </div>
             <span className="text-emerald-500 font-semibold">
-              â— Pipeline Active Â· Sheets &amp; WhatsApp Synced
+              ● Pipeline Active · Sheets &amp; WhatsApp Synced
             </span>
           </div>
 
@@ -359,7 +359,7 @@ export const DashboardShowcase: React.FC = () => {
                   Revenue Trajectory
                 </span>
                 <span className="px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)] font-mono text-[11px] font-bold">
-                  {activePoint.d} Â· ${activePoint.rev.toLocaleString()} ({activePoint.ord} orders)
+                  {activePoint.d} · ${activePoint.rev.toLocaleString()} ({activePoint.ord} orders)
                 </span>
               </div>
               <div className="grid grid-cols-6 gap-2 items-end h-40 pt-4">
@@ -453,14 +453,14 @@ export const DashboardShowcase: React.FC = () => {
                 <span className="font-head font-bold text-base text-[var(--ink)]">
                   Live Activity Feed
                 </span>
-                <span className="font-mono text-[10px] text-emerald-500 font-bold">â— REAL-TIME</span>
+                <span className="font-mono text-[10px] text-emerald-500 font-bold">● REAL-TIME</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-2.5">
                 {[
-                  { title: 'New order from Priya S.', meta: 'WhatsApp Â· 2Ã— Matte Black Watch ($118)', time: 'just now' },
-                  { title: 'Payment received Â· $148.00', meta: 'Website UPI Â· Order #MW-4092', time: '2m ago' },
-                  { title: 'Low stock: Blue hoodie, M', meta: 'Inventory Watcher Â· 3 units left', time: '14m ago' },
-                  { title: 'New order from Aarav M.', meta: 'Instagram DM Â· Gift Box ($64)', time: '23m ago' },
+                  { title: 'New order from Priya S.', meta: 'WhatsApp · 2× Matte Black Watch ($118)', time: 'just now' },
+                  { title: 'Payment received · $148.00', meta: 'Website UPI · Order #MW-4092', time: '2m ago' },
+                  { title: 'Low stock: Blue hoodie, M', meta: 'Inventory Watcher · 3 units left', time: '14m ago' },
+                  { title: 'New order from Aarav M.', meta: 'Instagram DM · Gift Box ($64)', time: '23m ago' },
                 ].map((ev) => (
                   <div key={ev.title} className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)]">
                     <div className="flex justify-between gap-2 text-[11px] font-bold text-[var(--ink)]">
@@ -492,7 +492,7 @@ export const SystemProfileTerminal: React.FC = () => {
       '64 bytes from madlysale.netlify.app: icmp_seq=3 ttl=58 time=12.1 ms',
       '64 bytes from swarajpro1.netlify.app: icmp_seq=4 ttl=58 time=10.8 ms',
       '--- swaraj.local ping statistics ---',
-      '4 packets transmitted, 4 received, 0% packet loss Â· tuning=EADGBE (440Hz) Â· status=READY',
+      '4 packets transmitted, 4 received, 0% packet loss · tuning=EADGBE (440Hz) · status=READY',
     ]);
   };
 
@@ -523,11 +523,11 @@ export const SystemProfileTerminal: React.FC = () => {
             <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-xs">
               {[
                 ['NAME', 'Swaraj Deepak Patil'],
-                ['STATUS', 'Grade 10 Student Â· 16 y/o Â· Freelance'],
+                ['STATUS', 'Grade 10 Student · 16 y/o · Freelance'],
                 ['LOCATION', 'Nashik, Maharashtra, India'],
-                ['STACK', 'React Â· TypeScript Â· Three.js Â· Tailwind'],
+                ['STACK', 'React · TypeScript · Three.js · Tailwind'],
                 ['FOCUS', 'Web dev, UI/UX, AI agents & automation'],
-                ['OFF-STACK', 'Trinity Guitarist Â· Drawing Grade B'],
+                ['OFF-STACK', 'Trinity Guitarist · Drawing Grade B'],
               ].map(([k, v]) => (
                 <div key={k} className="flex gap-3 border-b border-white/10 pb-1.5">
                   <span className="text-teal-300 w-24 shrink-0 font-bold">{k}</span>

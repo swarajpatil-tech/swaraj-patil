@@ -92,7 +92,7 @@ export const AboutLanyard: React.FC = () => {
                           SWARAJ PATIL
                         </h3>
                         <p className="text-[11px] font-semibold text-[var(--ink-soft)] mt-1">
-                          Web Â· UI/UX Â· AI Builder
+                          Web · UI/UX · AI Builder
                         </p>
                       </div>
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.2)]" />
@@ -136,7 +136,7 @@ export const AboutLanyard: React.FC = () => {
                           Studying
                         </div>
                         <div className="font-semibold text-white/90">
-                          Grade 10 Student Â· 16 Years Old
+                          Grade 10 Student · 16 Years Old
                         </div>
                       </div>
                       <div>
@@ -144,7 +144,7 @@ export const AboutLanyard: React.FC = () => {
                           Creative Roots
                         </div>
                         <div className="font-semibold text-white/90">
-                          Trinity Guitarist Â· Grade B Drawing
+                          Trinity Guitarist · Grade B Drawing
                         </div>
                       </div>
                     </div>
@@ -173,7 +173,7 @@ export const AboutLanyard: React.FC = () => {
           </div>
 
           <p className="mt-5 font-mono text-[11px] text-[var(--ink-soft)]">
-            â†³ tap the card to flip
+            ↳ tap the card to flip
           </p>
         </div>
 
@@ -186,7 +186,7 @@ export const AboutLanyard: React.FC = () => {
           </h2>
 
           <p className="text-base sm:text-[17px] text-[var(--ink-soft)] leading-[1.7] max-w-xl">
-            Iâ€™m <strong className="text-[var(--ink)] font-bold">{PROFILE.fullName}</strong> â€” a{' '}
+            I’m <strong className="text-[var(--ink)] font-bold">{PROFILE.fullName}</strong> — a{' '}
             {PROFILE.age}-year-old Grade 10 student and self-taught web developer &amp; AI builder
             from Nashik. I design fast, high-converting websites, real-time dashboards, and
             automated workflows that give local businesses, schools, and creators a seriously
@@ -216,9 +216,9 @@ export const AboutLanyard: React.FC = () => {
           <div className="grid sm:grid-cols-2 gap-3 pt-2">
             {[
               { icon: MapPin, label: 'Nashik, Maharashtra, India' },
-              { icon: GraduationCap, label: 'Grade 10 Â· Self-Taught Dev' },
+              { icon: GraduationCap, label: 'Grade 10 · Self-Taught Dev' },
               { icon: Guitar, label: 'Trinity Certified Acoustic Guitarist' },
-              { icon: Palette, label: 'Grade B â€” Intermediate Drawing' },
+              { icon: Palette, label: 'Grade B — Intermediate Drawing' },
               { icon: Smartphone, label: 'Mobile-First AI Builder' },
             ].map((meta) => {
               const Icon = meta.icon;

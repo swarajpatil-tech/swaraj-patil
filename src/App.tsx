@@ -33,6 +33,7 @@ export function App() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [powerCardOpen, setPowerCardOpen] = useState(false);
+  const [activeDoorLabel, setActiveDoorLabel] = useState<string | null>(null);
   const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
@@ -149,7 +150,7 @@ export function App() {
                 I build sites that get you <span className="text-[#fde68a]">noticed.</span>
               </p>
               <p className="mt-3 text-sm sm:text-base text-white/90 max-w-xl mx-auto drop-shadow">
-                Web developer, UI/UX designer &amp; AI builder from Nashik â€” joining code, motion
+                Web developer, UI/UX designer &amp; AI builder from Nashik — joining code, motion
                 and acoustic guitar.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
@@ -179,13 +180,18 @@ export function App() {
         </section>
 
         <main>
-          <SahyadriExperience theme={theme} soundEnabled={soundEnabled} />
+          <SahyadriExperience
+            theme={theme}
+            soundEnabled={soundEnabled}
+            onDoorChange={setActiveDoorLabel}
+          />
         </main>
 
         <SwarajCopilotBot
           isOpen={chatOpen}
           onOpen={() => setChatOpen(true)}
           onClose={() => setChatOpen(false)}
+          activeDoorLabel={activeDoorLabel}
         />
 
         <PowerCardPage

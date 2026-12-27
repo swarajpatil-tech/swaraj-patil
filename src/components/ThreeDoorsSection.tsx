@@ -318,9 +318,10 @@ function ArchedDoor({
   );
 }
 
-export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
-  theme = 'dark',
-}) => {
+export const ThreeDoorsSection: React.FC<{
+  theme?: 'dark' | 'light';
+  onDoorChange?: (doorTitle: string | null) => void;
+}> = ({ theme = 'dark', onDoorChange }) => {
   const [focusedDoor, setFocusedDoor] = useState<DoorId | null>(null);
   const [openingDoor, setOpeningDoor] = useState<DoorId | null>(null);
   const [activeDoor, setActiveDoor] = useState<DoorId | null>(null);
@@ -353,6 +354,7 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
     const cfg = DOORS.find((d) => d.id === id)!;
     setFocusedDoor(id);
     setOpeningDoor(id);
+    onDoorChange?.(cfg.title);
     window.setTimeout(() => setZoomVeilBg(cfg.pageBg), 360);
     window.setTimeout(() => {
       setActiveDoor(id);
@@ -366,6 +368,7 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
     setOpeningDoor(null);
     setZoomVeilBg(null);
     setFocusedDoor(null);
+    onDoorChange?.(null);
   };
 
   return (

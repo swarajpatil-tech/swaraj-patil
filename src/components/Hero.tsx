@@ -66,7 +66,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCopilot }) => {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel">
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F26430]">
-                // LIVE PORTFOLIO Â· 2026
+                // LIVE PORTFOLIO · 2026
               </span>
               <span className="w-1 h-1 rounded-full bg-white/30" />
               <span className="inline-flex items-center gap-1 text-xs text-[#F5EFEA]/75">
@@ -84,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCopilot }) => {
             </h1>
 
             <p className="text-base md:text-lg text-[#F5EFEA]/72 max-w-xl leading-relaxed">
-              Iâ€™m <strong className="text-white font-semibold">Swaraj Patil</strong> â€” a{' '}
+              I’m <strong className="text-white font-semibold">Swaraj Patil</strong> — a{' '}
               {PROFILE.age}-year-old self-taught web developer, UI/UX designer &amp; AI systems
               builder turning local businesses, schools, and bold ideas into fast, unforgettable
               websites, dashboards, and automated workflows.
@@ -182,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCopilot }) => {
                   <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/15 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#F26430] animate-pulse" />
                     <span className="font-mono text-[10px] uppercase tracking-wider text-white">
-                      Godavari Conclave â€™26
+                      Godavari Conclave ’26
                     </span>
                   </div>
 
@@ -190,13 +190,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCopilot }) => {
                   <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#29B6D8] mb-1">
-                        Grade 10 Â· Nashik, MH
+                        Grade 10 · Nashik, MH
                       </p>
                       <h2 className="font-syne font-extrabold text-xl md:text-2xl text-white leading-tight">
                         Swaraj Deepak Patil
                       </h2>
                       <p className="text-xs text-white/70 mt-1">
-                        Trinity Guitarist Â· Web &amp; AI Builder
+                        Trinity Guitarist · Web &amp; AI Builder
                       </p>
                     </div>
 

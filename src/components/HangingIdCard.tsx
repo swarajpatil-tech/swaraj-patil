@@ -163,7 +163,7 @@ export const HangingIdCard: React.FC = () => {
                       {PROFILE.brandName}
                     </h3>
                     <p className="text-[11px] font-medium text-[var(--ink-soft)] mt-1">
-                      Web Dev Â· UI/UX Â· AI Builder
+                      Web Dev · UI/UX · AI Builder
                     </p>
                   </div>
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.2)]" />
@@ -176,7 +176,7 @@ export const HangingIdCard: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-6 font-mono text-[10px] uppercase tracking-[0.18em]">
                   <span className="text-amber-300">Developer ID</span>
-                  <span className="text-white/50">NSHK Â· 016</span>
+                  <span className="text-white/50">NSHK · 016</span>
                 </div>
                 <div className="space-y-3 text-sm">
                   <div>
@@ -189,11 +189,11 @@ export const HangingIdCard: React.FC = () => {
                   </div>
                   <div>
                     <div className="font-mono text-[9px] uppercase tracking-widest text-white/45">Education</div>
-                    <div className="font-semibold text-white/90">Grade 10 Student Â· 16 y/o</div>
+                    <div className="font-semibold text-white/90">Grade 10 Student · 16 y/o</div>
                   </div>
                   <div>
                     <div className="font-mono text-[9px] uppercase tracking-widest text-white/45">Craft</div>
-                    <div className="font-semibold text-white/90">Trinity Guitarist Â· Grade B Drawing</div>
+                    <div className="font-semibold text-white/90">Trinity Guitarist · Grade B Drawing</div>
                   </div>
                 </div>
               </div>
@@ -212,7 +212,7 @@ export const HangingIdCard: React.FC = () => {
       </div>
 
       <p className="mt-5 font-mono text-[11px] text-[var(--ink-soft)]">
-        â†³ drag to swing Â· pull to stretch Â· tap to flip
+        ↳ drag to swing · pull to stretch · tap to flip
       </p>
     </div>
   );
