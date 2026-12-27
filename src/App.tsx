@@ -17,7 +17,6 @@ const MENU_ITEMS = [
   { label: 'About', ariaLabel: 'Go to about', link: '#about' },
   { label: 'Services', ariaLabel: 'Go to services', link: '#services' },
   { label: 'Work', ariaLabel: 'Go to work', link: '#doors' },
-  { label: 'Gallery', ariaLabel: 'Go to gallery', link: '#gallery' },
   { label: 'Recognition', ariaLabel: 'Go to recognition', link: '#recognition' },
   { label: 'Contact', ariaLabel: 'Go to contact', link: '#contact' },
 ];
@@ -30,7 +29,7 @@ const SOCIAL_ITEMS = [
 
 export function App() {
   const [introDone, setIntroDone] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [powerCardOpen, setPowerCardOpen] = useState(false);

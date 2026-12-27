@@ -18,11 +18,8 @@ import {
 } from 'lucide-react';
 import {
   CREDENTIALS,
-  GALLERY_ITEMS,
   GalleryItem,
   PROFILE,
-  SERVICES,
-  SKILL_GROUPS,
 } from '@/data/portfolio';
 import { GuitarStringDivider } from '@/components/GuitarStringDivider';
 import { MagneticButton } from '@/components/MagneticButton';
@@ -30,7 +27,6 @@ import AnimatedContent from '@/components/AnimatedContent';
 import {
   StackMarqueeStrip,
   AutomationShowcase,
-  SystemProfileTerminal,
   HonorsTimeline,
   ScopeEstimator,
   SocialNarrative,
@@ -39,18 +35,10 @@ import {
 import { ResumeModal } from '@/components/ResumeModal';
 import { ModelShowcaseSection } from '@/components/ModelShowcaseSection';
 import { ThreeDoorsSection } from '@/components/ThreeDoorsSection';
-import type { CircularCarouselItem } from '@/components/CircularCarousel';
+import { ServicesBuildSection } from '@/components/ServicesBuildSection';
 
 // Lazy-load heavy 3D / WebGL React Bits components for smooth mobile performance
 const Lanyard = React.lazy(() => import('@/components/Lanyard'));
-const CircularCarousel = React.lazy(() => import('@/components/CircularCarousel'));
-
-const SERVICE_PREVIEWS = [
-  './images/proj-school.webp',
-  './images/proj-madly.webp',
-  './images/proj-market.webp',
-  './images/proj-watch.webp',
-];
 
 function MarqueeGhost({ word }: { word: string }) {
   return (
@@ -115,8 +103,6 @@ interface SahyadriExperienceProps {
 }
 
 export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, soundEnabled }) => {
-  const [activeService, setActiveService] = useState<number | null>(null);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [inqName, setInqName] = useState('');
@@ -135,14 +121,6 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
     return () => window.removeEventListener('keydown', onKey);
   }, [lightbox]);
 
-  const carouselItems: CircularCarouselItem[] = GALLERY_ITEMS.map((g) => ({
-    src: g.image,
-    alt: g.title,
-    title: g.title,
-    subtitle: g.category,
-  }));
-
-  const fadeBg = theme === 'dark' ? '#1f1c1a' : '#faf6f0';
   const mainCert = CREDENTIALS[0];
 
   return (
@@ -246,79 +224,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <GuitarStringDivider noteFreq={110.0} noteLabel="A2" soundEnabled={soundEnabled} />
 
       {/* // 02 â€” SERVICES (Cursor-Following Preview Image on Hover!) */}
-      <section
-        id="services"
-        className="relative py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto"
-        onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY })}
-      >
-        <MarqueeGhost word="SERVICES" />
-        <AnimatedContent distance={48} duration={0.8} blur={5} stagger={0.08} className="relative z-10 mb-12">
-          <span className="sah-label mb-3">// 02 â€” SERVICES</span>
-          <h2 className="sah-h2">
-            Digital presence that <span className="text-[var(--accent)]">stands out.</span>
-          </h2>
-        </AnimatedContent>
-
-        <AnimatedContent
-          distance={46}
-          duration={0.78}
-          ease="expo.out"
-          stagger={0.09}
-          className="relative z-10 divide-y divide-[var(--line)] border-y border-[var(--line)]"
-        >
-          {SERVICES.map((svc, idx) => (
-            <div
-              key={svc.id}
-              onMouseEnter={() => setActiveService(idx)}
-              onMouseLeave={() => setActiveService(null)}
-              className="group py-7 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer transition-colors hover:bg-[var(--bg-alt)]/50 px-2 sm:px-4"
-            >
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-xs font-bold text-[var(--accent)]">0{idx + 1}</span>
-                <h3 className="font-head font-extrabold text-2xl sm:text-4xl text-[var(--ink)] group-hover:translate-x-2 transition-transform">
-                  {svc.title}
-                </h3>
-              </div>
-              <p className="text-sm text-[var(--ink-soft)] max-w-md">{svc.description}</p>
-            </div>
-          ))}
-        </AnimatedContent>
-
-        {/* Cursor-following floating preview thumbnail (desktop fine-pointer) */}
-        {activeService !== null && (
-          <div
-            className="pointer-events-none fixed z-40 hidden lg:block w-60 aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl border border-white/25 transition-opacity duration-200"
-            style={{
-              left: cursorPos.x + 24,
-              top: cursorPos.y - 70,
-            }}
-          >
-            <img
-              src={SERVICE_PREVIEWS[activeService % SERVICE_PREVIEWS.length]}
-              alt="Service preview"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
-
-        {/* Skills row */}
-        <AnimatedContent distance={42} duration={0.75} stagger={0.08} className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SKILL_GROUPS.map((g) => (
-            <div key={g.label} className="p-5 rounded-2xl bg-[var(--card)] border border-[var(--line)]">
-              <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)] font-bold mb-3">
-                {g.label}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {g.skills.map((sk) => (
-                  <span key={sk} className="px-2.5 py-1 rounded-full bg-[var(--bg-alt)] text-[11px] font-medium text-[var(--ink)]">
-                    {sk}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </AnimatedContent>
-      </section>
+      <ServicesBuildSection />
 
       <GuitarStringDivider noteFreq={146.83} noteLabel="D3" soundEnabled={soundEnabled} />
 
@@ -334,38 +240,6 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <ModelShowcaseSection theme={theme} />
 
       {/* // 05 â€” ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
-      <section id="gallery" className="relative py-12 sm:py-24 overflow-hidden">
-        <AnimatedContent distance={44} duration={0.8} stagger={0.08} className="max-w-[1220px] mx-auto px-5 sm:px-8 mb-6">
-          <span className="sah-label mb-3">// 04 â€” GALLERY</span>
-          <h2 className="sah-h2">
-            Rolling <span className="text-[var(--accent)]">archive.</span>
-          </h2>
-          <p className="mt-2 font-mono text-xs text-[var(--ink-soft)]">
-            â†³ drag to spin Â· click any shot to enlarge in lightbox
-          </p>
-        </AnimatedContent>
-
-        <InViewGate heightClass="h-[340px] sm:h-[500px]">
-          <Suspense fallback={null}>
-            <CircularCarousel
-              items={carouselItems}
-              preset="cylinder"
-              captions
-              draggable
-              fadeColor={fadeBg}
-              autoplay="drift"
-              cardWidth={280}
-              aspectRatio={1.35}
-              cornerRadius={18}
-              onItemClick={(item) => {
-                const found = GALLERY_ITEMS.find((g) => g.image === item.src);
-                if (found) setLightbox(found);
-              }}
-            />
-          </Suspense>
-        </InViewGate>
-      </section>
-
       <GuitarStringDivider noteFreq={246.94} noteLabel="B3" soundEnabled={soundEnabled} />
 
       {/* // 06 â€” RECOGNITION */}
@@ -453,7 +327,6 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       </section>
 
       {/* System Profile Terminal, Timeline, Estimator & Social Narrative (from swarajpatil1.netlify.app) */}
-      <SystemProfileTerminal />
       <HonorsTimeline />
       <ScopeEstimator />
       <SocialNarrative />
