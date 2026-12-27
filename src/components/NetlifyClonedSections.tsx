@@ -910,18 +910,19 @@ export const ScopeEstimator: React.FC = () => {
   );
 };
 
-/** 7. Social Narrative (@swaraj.frr) */
+/** 7. Photos of Swaraj Patil (Google Images SEO + Instagram @swaraj.frr) */
 export const SocialNarrative: React.FC = () => (
-  <section id="social" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto">
+  <section id="social" className="py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto">
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <span className="sah-label mb-3">// SOCIAL NARRATIVE</span>
+        <span className="sah-label mb-3">// PHOTOS</span>
         <h2 className="sah-h2">
-          Follow The <span className="text-[var(--accent)]">Creative Journey.</span>
+          Photos of <span className="text-[var(--accent)]">Swaraj Patil.</span>
         </h2>
         <p className="text-sm text-[var(--ink-soft)] mt-3 max-w-xl">
-          Exploring Indian nostalgia, visual storytelling, design sprints, and acoustic guitar
-          sketches on <strong className="text-[var(--ink)]">{PROFILE.instagramHandle}</strong>.
+          Real portraits of Swaraj Patil in Nashik, Maharashtra — blending software engineering,
+          UI/UX craft, and acoustic guitar. Follow on{' '}
+          <strong className="text-[var(--ink)]">{PROFILE.instagramHandle}</strong>.
         </p>
       </div>
       <a
@@ -937,48 +938,49 @@ export const SocialNarrative: React.FC = () => (
     <AnimatedContent distance={48} duration={0.8} stagger={0.1} className="grid sm:grid-cols-3 gap-5">
       {[
         {
-          img: './images/swaraj-patil-guitar.webp',
-          alt: 'Swaraj Patil playing acoustic guitar in Nashik',
-          caption: 'Acoustic Sessions — Trinity Certified Guitarist',
-          width: 853,
-          height: 1280,
-          label: 'Acoustic Sessions',
-        },
-        {
           img: './images/swaraj-patil-nashik.webp',
           alt: 'Swaraj Patil by the river in Nashik, Maharashtra at evening',
           caption: 'Swaraj Patil — Nashik, Maharashtra',
           width: 888,
           height: 1080,
-          label: 'Nashik Evenings',
+          label: 'Swaraj Patil · Nashik',
         },
         {
           img: './images/swaraj-patil-portrait.webp',
-          alt: 'Swaraj Patil portrait in quiet outdoor setting',
-          caption: 'Web & App Developer, UI/UX Designer',
+          alt: 'Swaraj Patil outdoor portrait in Nashik',
+          caption: 'Swaraj Patil — Web & App Developer, UI/UX Designer',
           width: 900,
           height: 1200,
-          label: 'Quiet Focus',
+          label: 'Swaraj Patil · Portrait',
+        },
+        {
+          img: './images/swaraj-patil-guitar.webp',
+          alt: 'Swaraj Patil playing acoustic guitar',
+          caption: 'Swaraj Patil — Trinity Certified Acoustic Guitarist',
+          width: 853,
+          height: 1280,
+          label: 'Swaraj Patil · Guitar',
         },
       ].map((card) => (
         <figure
-          key={card.label}
-          className="relative aspect-square rounded-[24px] overflow-hidden border border-[var(--line)] bg-zinc-900 group"
+          key={card.img}
+          className="relative rounded-[24px] overflow-hidden border border-[var(--line)] bg-[var(--card)] group"
         >
-          <img
-            src={card.img}
-            alt={card.alt}
-            width={card.width}
-            height={card.height}
-            loading="lazy"
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-          <figcaption className="absolute bottom-4 left-4 right-4">
-            <span className="block font-mono text-xs font-bold uppercase tracking-wider text-white">
+          <div className="aspect-[4/5] overflow-hidden bg-zinc-900">
+            <img
+              src={card.img}
+              alt={card.alt}
+              width={card.width}
+              height={card.height}
+              loading="lazy"
+              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <figcaption className="p-4 border-t border-[var(--line)]">
+            <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
               {card.label}
             </span>
-            <span className="block text-[11px] text-white/80 mt-0.5">{card.caption}</span>
+            <span className="block text-xs text-[var(--ink-soft)] mt-0.5">{card.caption}</span>
           </figcaption>
         </figure>
       ))}

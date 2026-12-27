@@ -23,18 +23,18 @@ interface SectionConfig {
   bubble: string;
 }
 
-// Exact real section IDs and speech bubbles requested
+// Calm roaming spots: stays smoothly on the right except 2 quiet moments on the left
 const SECTION_MAP: Record<string, SectionConfig> = {
   top: { side: 'right', bubble: "Hi! I'm Swaraj's buddy." },
   about: { side: 'right', bubble: 'Try swinging the ID card!' },
   services: { side: 'left', bubble: 'Need a website? Look here.' },
   doors: { side: 'right', bubble: 'Pick a door!' },
-  automation: { side: 'left', bubble: 'Watch the automation work.' },
+  automation: { side: 'right', bubble: 'Watch the automation work.' },
   'models-3d': { side: 'right', bubble: 'Spin the 3D model!' },
   recognition: { side: 'left', bubble: 'Proud moments.' },
   timeline: { side: 'right', bubble: "Here's the journey so far." },
-  estimator: { side: 'left', bubble: 'Plan your project here.' },
-  social: { side: 'right', bubble: 'Come say hello.' },
+  estimator: { side: 'right', bubble: 'Plan your project here.' },
+  social: { side: 'right', bubble: 'Photos of Swaraj.' },
   contact: { side: 'right', bubble: "Let's build yours!" },
 };
 
@@ -194,19 +194,19 @@ export const SwarajCopilotBot: React.FC<SwarajCopilotBotProps> = ({
     };
   }, [targetLine, isOpen, minimized, reducedMotion]);
 
-  // Trigger jump arc between sides cleanly (skips intermediate fast-scroll stops)
+  // Trigger gentle, calm glide between sides (no bouncy/annoying constant jumping!)
+  const lastMoveRef = useRef<number>(0);
   const triggerJumpToSide = (nextSide: 'left' | 'right') => {
     if (nextSide === side || reducedMotion) {
       setSide(nextSide);
       return;
     }
-    setJumpPhase('crouch');
-    window.setTimeout(() => {
-      setJumpPhase('air');
-      setSide(nextSide);
-    }, 120);
-    window.setTimeout(() => setJumpPhase('land'), 560);
-    window.setTimeout(() => setJumpPhase('idle'), 780);
+    const now = Date.now();
+    if (now - lastMoveRef.current < 2600) return;
+    lastMoveRef.current = now;
+    setJumpPhase('air');
+    setSide(nextSide);
+    window.setTimeout(() => setJumpPhase('idle'), 520);
   };
 
   // IntersectionObserver across all real section IDs (debounced so fast scrolling lands once!)
@@ -367,29 +367,32 @@ export const SwarajCopilotBot: React.FC<SwarajCopilotBotProps> = ({
 
   const jumpAnim =
     jumpPhase === 'crouch'
-      ? { scaleX: 1.18, scaleY: 0.78, y: 8 }
+      ? { scaleX: 1.06, scaleY: 0.94, y: 4 }
       : jumpPhase === 'air'
-        ? { scaleX: 0.92, scaleY: 1.1, y: -44 }
+        ? { scaleX: 0.98, scaleY: 1.03, y: -16 }
         : jumpPhase === 'land'
-          ? { scaleX: 1.16, scaleY: 0.84, y: 4 }
+          ? { scaleX: 1.04, scaleY: 0.96, y: 2 }
           : { scaleX: 1, scaleY: 1, y: 0 };
 
   const paused = tabHidden || minimized || isOpen;
 
   return (
     <>
-      {!isOpen && (
-        <motion.div
-          ref={botRef}
-          layout
-          transition={
-            reducedMotion
-              ? { duration: 0 }
-              : { type: 'spring', stiffness: 170, damping: 20 }
-          }
-          className={`fixed z-[140] flex flex-col gap-1 pointer-events-none max-w-[calc(100vw-24px)] ${posClass}`}
-          data-section={sectionId}
-        >
+      {/* KEEP Bot3D MOUNTED across chat open/close so WebGL context is never lost or replaced by SVG! */}
+      <motion.div
+        ref={botRef}
+        layout
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : { type: 'spring', stiffness: 110, damping: 22 }
+        }
+        className={`fixed z-[140] flex flex-col gap-1 max-w-[calc(100vw-24px)] transition-opacity duration-300 ${posClass} ${
+          isOpen ? 'opacity-0 pointer-events-none scale-90' : 'opacity-100 pointer-events-none'
+        }`}
+        aria-hidden={isOpen}
+        data-section={sectionId}
+      >
           {/* Speech Bubble + Minimize Button (visible on phones too, clamped on screen) */}
           <div
             className={`flex items-center gap-1.5 pointer-events-auto ${
@@ -523,7 +526,6 @@ export const SwarajCopilotBot: React.FC<SwarajCopilotBotProps> = ({
             )}
           </motion.button>
         </motion.div>
-      )}
 
       {/* Clean FAQ Chat Drawer (no Netlify label, no dead API call) */}
       {isOpen && (

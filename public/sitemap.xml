@@ -9,20 +9,24 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-og.jpg</image:loc>
-      <image:title>Swaraj Patil | Web &amp; App Developer in Nashik</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-nashik.webp</image:loc>
       <image:title>Swaraj Patil in Nashik, Maharashtra</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-guitar.webp</image:loc>
-      <image:title>Swaraj Patil playing acoustic guitar</image:title>
+      <image:caption>Swaraj Patil by the river in Nashik, Maharashtra at evening</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-portrait.webp</image:loc>
-      <image:title>Swaraj Patil portrait</image:title>
+      <image:title>Swaraj Patil Portrait</image:title>
+      <image:caption>Swaraj Patil — Web and App Developer, UI/UX Designer in Nashik</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-guitar.webp</image:loc>
+      <image:title>Swaraj Patil Playing Acoustic Guitar</image:title>
+      <image:caption>Swaraj Patil — Trinity Certified Acoustic Guitarist</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://swarajpatil-tech.github.io/images/swaraj-patil-og.jpg</image:loc>
+      <image:title>Swaraj Patil Portfolio Preview</image:title>
+      <image:caption>Swaraj Patil | Web and App Developer in Nashik</image:caption>
     </image:image>
   </url>
 </urlset>
