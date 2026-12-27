@@ -41,6 +41,7 @@ import {
 } from '@/components/NetlifyClonedSections';
 import { ResumeModal } from '@/components/ResumeModal';
 import { ModelShowcaseSection } from '@/components/ModelShowcaseSection';
+import { ThreeDoorsSection } from '@/components/ThreeDoorsSection';
 import type { CircularCarouselItem } from '@/components/CircularCarousel';
 
 // Lazy-load heavy 3D / WebGL React Bits components for smooth mobile performance
@@ -332,6 +333,9 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       </section>
 
       <GuitarStringDivider noteFreq={146.83} noteLabel="D3" soundEnabled={soundEnabled} />
+
+      {/* Interactive Three-Door 3D Project Section (App Dev / Web Dev / AI & Automation Lab) */}
+      <ThreeDoorsSection theme={theme} />
 
       {/* // 04 â€” PROJECTS (Dynamic Glow + Tilted Browser-Window Mockup!) */}
       <section

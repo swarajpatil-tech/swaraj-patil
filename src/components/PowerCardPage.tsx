@@ -132,9 +132,9 @@ export const PowerCardPage: React.FC<PowerCardPageProps> = ({ isOpen, onClose })
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-300 mb-3">
                     Collector Edition Â· 2026
                   </span>
-                  <h1 className="font-head font-extrabold text-4xl sm:text-6xl leading-[0.98] tracking-tight">
+                  <h2 className="font-head font-extrabold text-4xl sm:text-6xl leading-[0.98] tracking-tight">
                     Swaraj <span className="text-amber-300">Patil</span>
-                  </h1>
+                  </h2>
                   <p className="mt-2 font-mono text-sm uppercase tracking-[0.18em] text-teal-300">
                     Full-Stack Creator
                   </p>

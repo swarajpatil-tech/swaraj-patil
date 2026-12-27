@@ -88,7 +88,7 @@ export function App() {
           displaySocials
           displayItemNumbering
           closeOnClickAway
-          logoUrl="./images/swaraj-night.webp"
+          logoUrl="./images/swaraj-patil-nashik.webp"
         />
 
         {/* Compact Floating Theme & Sound Toggles (bottom-left, zero overlap with StaggeredMenu logo!) */}
@@ -129,6 +129,7 @@ export function App() {
             overlayScrim={0.18}
           >
             <div className="text-center text-white px-4 sm:px-5 max-w-5xl w-full mx-auto">
+              <h1 className="sr-only">Swaraj Patil — Web &amp; App Developer in Nashik</h1>
               {/* Interactive React Bits TechText wordmark with Swaraj's name */}
               <div className="w-full h-[140px] sm:h-[190px] md:h-[220px] mx-auto pointer-events-auto mb-1">
                 <TechText

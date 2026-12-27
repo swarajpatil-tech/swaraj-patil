@@ -806,25 +806,51 @@ export const SocialNarrative: React.FC = () => (
 
     <AnimatedContent distance={48} duration={0.8} stagger={0.1} className="grid sm:grid-cols-3 gap-5">
       {[
-        { img: './images/swaraj-guitar.webp', label: 'Acoustic Sessions' },
-        { img: './images/swaraj-night.webp', label: 'Nashik Evenings' },
-        { img: './images/swaraj-nature.webp', label: 'Quiet Focus' },
+        {
+          img: './images/swaraj-patil-guitar.webp',
+          alt: 'Swaraj Patil playing acoustic guitar in Nashik',
+          caption: 'Acoustic Sessions — Trinity Certified Guitarist',
+          width: 853,
+          height: 1280,
+          label: 'Acoustic Sessions',
+        },
+        {
+          img: './images/swaraj-patil-nashik.webp',
+          alt: 'Swaraj Patil by the river in Nashik, Maharashtra at evening',
+          caption: 'Swaraj Patil — Nashik, Maharashtra',
+          width: 888,
+          height: 1080,
+          label: 'Nashik Evenings',
+        },
+        {
+          img: './images/swaraj-patil-portrait.webp',
+          alt: 'Swaraj Patil portrait in quiet outdoor setting',
+          caption: 'Web & App Developer, UI/UX Designer',
+          width: 900,
+          height: 1200,
+          label: 'Quiet Focus',
+        },
       ].map((card) => (
-        <div
+        <figure
           key={card.label}
           className="relative aspect-square rounded-[24px] overflow-hidden border border-[var(--line)] bg-zinc-900 group"
         >
           <img
             src={card.img}
-            alt={card.label}
+            alt={card.alt}
+            width={card.width}
+            height={card.height}
             loading="lazy"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-          <span className="absolute bottom-4 left-4 font-mono text-xs font-bold uppercase tracking-wider text-white">
-            {card.label}
-          </span>
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+          <figcaption className="absolute bottom-4 left-4 right-4">
+            <span className="block font-mono text-xs font-bold uppercase tracking-wider text-white">
+              {card.label}
+            </span>
+            <span className="block text-[11px] text-white/80 mt-0.5">{card.caption}</span>
+          </figcaption>
+        </figure>
       ))}
     </AnimatedContent>
   </section>

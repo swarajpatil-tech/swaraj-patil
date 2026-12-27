@@ -681,17 +681,17 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-guitar',
-    title: 'Acoustic Roots â€” Trinity Certified',
+    title: 'Acoustic Roots — Trinity Certified',
     category: 'Portraits',
-    image: './images/swaraj-guitar.webp',
-    caption: 'Trinity Certified Acoustic Guitarist â€” blending musical rhythm with interactive Web Audio design.',
+    image: './images/swaraj-patil-guitar.webp',
+    caption: 'Trinity Certified Acoustic Guitarist — blending musical rhythm with interactive Web Audio design.',
   },
   {
     id: 'gal-night',
     title: 'Nashik Evenings',
     category: 'Portraits',
-    image: './images/swaraj-night.webp',
-    caption: 'Swaraj Deepak Patil by the river in Nashik, Maharashtra.',
+    image: './images/swaraj-patil-nashik.webp',
+    caption: 'Swaraj Patil by the river in Nashik, Maharashtra.',
   },
   {
     id: 'gal-watch',
@@ -711,8 +711,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'gal-nature',
     title: 'Quiet Focus',
     category: 'Portraits',
-    image: './images/swaraj-nature.webp',
-    caption: 'Grade 10 student, self-taught builder, and creative thinker from Nashik.',
+    image: './images/swaraj-patil-portrait.webp',
+    caption: 'Self-taught web developer, UI/UX designer, and creative builder from Nashik.',
   },
   {
     id: 'gal-audio',
