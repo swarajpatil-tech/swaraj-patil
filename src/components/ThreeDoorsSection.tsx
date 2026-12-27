@@ -200,10 +200,10 @@ function ArchedDoor({
   onOpen: () => void;
   theme: 'dark' | 'light';
 }) {
-  const frameColor = theme === 'dark' ? '#e7e4df' : '#f7f6f3';
+  const frameColor = theme === 'dark' ? '#3d3834' : '#f7f6f3';
   const frameShadow =
     theme === 'dark'
-      ? '0 24px 60px rgba(0,0,0,0.65), inset 0 0 0 2px rgba(255,255,255,0.4)'
+      ? '0 24px 60px rgba(0,0,0,0.72), inset 0 0 0 1px rgba(237,232,224,0.16)'
       : '0 22px 48px rgba(29,16,32,0.14), inset 0 0 0 2px rgba(255,255,255,0.85)';
 
   return (
@@ -242,7 +242,7 @@ function ArchedDoor({
         style={{
           borderRadius: '999px 999px 0 0',
           background: `linear-gradient(180deg, ${frameColor} 0%, ${
-            theme === 'dark' ? '#c9c4bc' : '#e7e2da'
+            theme === 'dark' ? '#24201d' : '#e7e2da'
           } 100%)`,
           boxShadow: frameShadow,
         }}
@@ -259,9 +259,9 @@ function ArchedDoor({
           {/* Swinging Fluted Door Leaf */}
           <motion.div
             animate={{
-              rotateY: isOpening ? -78 : isFocused ? -7 : 0,
+              rotateY: isOpening ? -84 : isFocused ? -7 : 0,
             }}
-            transition={{ duration: isOpening ? 0.65 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: isOpening ? 0.58 : 0.4, ease: [0.16, 1, 0.3, 1] }}
             style={{
               transformOrigin: 'left center',
               transformStyle: 'preserve-3d',
@@ -358,6 +358,7 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
   const [focusedDoor, setFocusedDoor] = useState<DoorId | null>(null);
   const [openingDoor, setOpeningDoor] = useState<DoorId | null>(null);
   const [activeDoor, setActiveDoor] = useState<DoorId | null>(null);
+  const [zoomVeilBg, setZoomVeilBg] = useState<string | null>(null);
 
   const currentDoor = useMemo(
     () => (activeDoor ? DOORS.find((d) => d.id === activeDoor) ?? null : null),
@@ -369,19 +370,32 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
     [focusedDoor]
   );
 
+  const zoomOrigin = useMemo(() => {
+    if (openingDoor === 'apps') return '22% 58%';
+    if (openingDoor === 'ai') return '78% 58%';
+    return '50% 58%';
+  }, [openingDoor]);
+
   const handleOpen = (id: DoorId) => {
     if (openingDoor || activeDoor) return;
+    const cfg = DOORS.find((d) => d.id === id)!;
     setFocusedDoor(id);
     setOpeningDoor(id);
+    // Start tinted threshold veil mid-zoom so entering the portal feels seamless
+    window.setTimeout(() => {
+      setZoomVeilBg(cfg.pageBg);
+    }, 360);
     window.setTimeout(() => {
       setActiveDoor(id);
       setOpeningDoor(null);
-    }, 520);
+      setZoomVeilBg(null);
+    }, 820);
   };
 
   const handleClose = () => {
     setActiveDoor(null);
     setOpeningDoor(null);
+    setZoomVeilBg(null);
     setFocusedDoor(null);
   };
 
@@ -413,14 +427,29 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
       </div>
 
       {/* Seamless Full-Bleed Architectural Wall + Baseboard (NO BOX!) */}
-      <div className="relative w-full">
-        <div className="max-w-[1280px] mx-auto px-2 sm:px-8 flex items-end justify-center gap-2 sm:gap-7 lg:gap-10 relative z-10">
+      <div className="relative w-full overflow-hidden">
+        <motion.div
+          animate={
+            openingDoor
+              ? { scale: 4.4, opacity: 0.92 }
+              : { scale: 1, opacity: 1 }
+          }
+          transition={{
+            duration: openingDoor ? 0.78 : 0.45,
+            ease: openingDoor ? [0.55, 0.05, 0.35, 1] : [0.16, 1, 0.3, 1],
+          }}
+          style={{ transformOrigin: zoomOrigin }}
+          className="max-w-[1280px] mx-auto px-2 sm:px-8 flex items-end justify-center gap-2 sm:gap-7 lg:gap-10 relative z-10 will-change-transform"
+        >
           {DOORS.map((door) => (
             <ArchedDoor
               key={door.id}
               door={door}
               isFocused={focusedDoor === door.id}
-              isDimmed={focusedDoor !== null && focusedDoor !== door.id}
+              isDimmed={
+                (focusedDoor !== null && focusedDoor !== door.id) ||
+                (openingDoor !== null && openingDoor !== door.id)
+              }
               isOpening={openingDoor === door.id}
               onFocus={() => setFocusedDoor(door.id)}
               onOpen={() => handleOpen(door.id)}
@@ -430,7 +459,7 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
 
           {/* Floating Spotlight Capability Panel (matches therishithakor.com/work on desktop hover!) */}
           <AnimatePresence>
-            {focusedConfig && !activeDoor && (
+            {focusedConfig && !activeDoor && !openingDoor && (
               <motion.div
                 key={focusedConfig.id}
                 initial={{ opacity: 0, x: 18 }}
@@ -469,7 +498,7 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* Continuous Wall Baseboard + Floor Shadow Seam */}
         <div
@@ -477,11 +506,11 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
           style={{
             background:
               theme === 'dark'
-                ? 'linear-gradient(180deg, #2b2830 0%, #17151b 100%)'
+                ? 'linear-gradient(180deg, #2b2724 0%, #161412 100%)'
                 : 'linear-gradient(180deg, #f3f1ed 0%, #dcd7ce 100%)',
             boxShadow:
               theme === 'dark'
-                ? 'inset 0 1px 0 rgba(255,255,255,0.08)'
+                ? 'inset 0 1px 0 rgba(237,232,224,0.08)'
                 : 'inset 0 1px 0 rgba(255,255,255,0.9)',
           }}
         />
@@ -490,11 +519,25 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
           style={{
             background:
               theme === 'dark'
-                ? 'linear-gradient(180deg, rgba(139,92,246,0.09) 0%, var(--bg) 100%)'
+                ? 'linear-gradient(180deg, rgba(200,135,75,0.12) 0%, var(--bg) 100%)'
                 : 'linear-gradient(180deg, rgba(234,88,12,0.14) 0%, var(--bg) 100%)',
           }}
         />
       </div>
+
+      {/* Full-Screen Zoom-In Portal Threshold Veil */}
+      <AnimatePresence>
+        {zoomVeilBg && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.42, ease: 'easeInOut' }}
+            className="fixed inset-0 z-[115] pointer-events-none"
+            style={{ background: zoomVeilBg }}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Opened Door Full-Screen Portal Showcase */}
       <AnimatePresence>

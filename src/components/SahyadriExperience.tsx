@@ -142,7 +142,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
     subtitle: g.category,
   }));
 
-  const fadeBg = theme === 'dark' ? '#060608' : '#faf6f0';
+  const fadeBg = theme === 'dark' ? '#1f1c1a' : '#faf6f0';
   const mainCert = CREDENTIALS[0];
 
   return (

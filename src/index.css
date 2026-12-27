@@ -23,28 +23,28 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #060608;           /* React Bits deep obsidian */
-  --bg-alt: #0c0c10;       /* Subtle elevated band */
-  --card: #141318;         /* Matte charcoal bento surface */
-  --ink: #fafafa;          /* Crisp pure white */
-  --ink-soft: #a1a1aa;     /* Neutral zinc muted text */
-  --line: rgba(255, 255, 255, 0.08); /* Hairline border */
-  --accent: #8b5cf6;       /* Electric violet */
-  --accent-2: #a78bfa;     /* Soft lavender highlight */
-  --accent-soft: rgba(139, 92, 246, 0.14);
-  --accent-ink: #c4b5fd;
-  --hill-1: #181622;
-  --hill-2: #111018;
-  --hill-3: #09090d;
+  --bg: #1f1c1a;           /* Warm charcoal espresso (therishithakor.com) */
+  --bg-alt: #181614;       /* Deeper warm studio band */
+  --card: #262320;         /* Matte warm charcoal card */
+  --ink: #ede8e0;          /* Warm bone white */
+  --ink-soft: #9e968d;     /* Muted warm taupe */
+  --line: rgba(237, 232, 224, 0.11); /* Subtle warm hairline */
+  --accent: #c8874b;       /* Burnished amber / wood accent */
+  --accent-2: #e3b27d;     /* Soft warm sand highlight */
+  --accent-soft: rgba(200, 135, 75, 0.16);
+  --accent-ink: #f0cfa6;
+  --hill-1: #2a2521;
+  --hill-2: #211d1a;
+  --hill-3: #161412;
 }
 
 :root[data-theme='dark'] .sah-label {
-  border: 1px solid rgba(139, 92, 246, 0.28);
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(237, 232, 224, 0.14);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.18);
 }
 
 :root[data-theme='dark'] [class*='bg-[var(--card)]'] {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 44px -26px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.05), 0 22px 46px -26px rgba(0, 0, 0, 0.78);
 }
 
 html {

@@ -150,7 +150,7 @@ export const StackMarqueeStrip: React.FC = () => (
 /** 2. Unified Workflow Automation & Owner Dashboard (MagicBento) */
 export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ theme = 'dark' }) => {
   const [period, setPeriod] = useState<'this' | 'last'>('this');
-  const glowColor = theme === 'dark' ? '#8b5cf6' : '#ea580c';
+  const glowColor = theme === 'dark' ? '#c8874b' : '#ea580c';
   const data = DASHBOARD_DATA[period];
 
   const bentoItems = [
@@ -572,42 +572,68 @@ export const HonorsTimeline: React.FC = () => {
   const milestones = [
     {
       year: '2026',
-      range: 'FEB 2026 — NOW',
-      title: 'AI & Technical Excellence + Eureka 2.0 Innovation Award',
-      org: 'Council of Computing & Innovation · Eureka Conclave',
+      range: 'OCT 2026 — NOW',
+      title: 'Independent Web, 3D & AI Systems Developer',
+      org: 'Swaraj Studio · Nashik (Remote-First)',
       bullets: [
-        'Recognized for applied artificial intelligence workflows and multi-turn copilot architecture.',
-        'Built J.A.R.V.I.S. AI Workspace, Physica360 3D AI Studio, and PureFrame local image synthesis.',
-      ],
-    },
-    {
-      year: '2026',
-      range: '2025 — 2026',
-      title: 'Production Websites, Storefronts & 39 Nashik Demos',
-      org: 'Independent Web & App Developer · Nashik',
-      bullets: [
-        'Shipped NEES1 School, Deeps In Market, Rainatek, Unicus Estate, Luxury Watch, and Madly Wholesale.',
-        'Crafted 39 single-file demo sites empowering local Nashik businesses with real web presence.',
+        'Carrying websites, interactive 3D product showcases, and AI-powered workflows from sketch to live launch.',
+        'Working directly with local businesses, educators, and creators to elevate their digital presence.',
+        'Designing reusable React, TypeScript, WebGL, and serverless automation systems with mobile-first polish.',
       ],
     },
     {
       year: '2026',
       range: 'FEB — JUN 2026',
+      title: 'AI & Technical Excellence + Eureka 2.0 Innovation Award',
+      org: 'Council of Computing & Innovation · Eureka Conclave',
+      bullets: [
+        'Recognized for applied artificial intelligence workflows, multi-turn copilot architecture, and rapid prototyping.',
+        'Built J.A.R.V.I.S. AI Workspace, Physica360 3D AI Studio, and PureFrame zero-upload image synthesis.',
+        'Demonstrated live browser-based AI tools and WebGL explainers before judges and educators.',
+      ],
+    },
+    {
+      year: '2026',
+      range: 'FEB 2026 — JUN 2026',
       title: 'Godavari Conclave & Young Indians Parliament (YIP) Delegate',
       org: 'Nashik District Administration · Yi / CII',
       bullets: [
-        'Exhibited innovation directly to Hon. Collector & District Magistrate, Nashik.',
-        'Participated as an active delegate in the City Level Round of YIP 2026.',
+        'Exhibited practical innovation directly to Hon. Collector & District Magistrate, Nashik.',
+        'Participated as an active delegate in the City Level Round of the Young Indians Parliament 2026.',
+        'Collaborated with peers on civic technology, communication clarity, and policy-driven problem solving.',
       ],
     },
     {
       year: '2025',
-      range: 'CERTIFIED ARTS',
+      range: 'JUL — DEC 2025',
+      title: 'Production Websites, Storefronts & 39 Nashik Demos',
+      org: 'Client Engagements & Open-Source Web · Nashik',
+      bullets: [
+        'Shipped NEES1 School, Deeps In Market, Rainatek, Unicus Estate, Luxury Watch, and Madly Wholesale.',
+        'Crafted 39 single-file HTML/CSS/JS demo sites empowering local Nashik businesses with real web presence.',
+        'Engineered WhatsApp-first lead capture, multilingual UI flows, and fast static GitHub Pages deployments.',
+      ],
+    },
+    {
+      year: '2025',
+      range: 'JAN — JUN 2025',
       title: 'Trinity College London Guitarist & Drawing Grade B',
       org: 'Trinity College London · State Art Directorate',
       bullets: [
-        'Classical & acoustic guitar certification inspiring interactive Web Audio synthesizers.',
-        'Grade B distinction in the Intermediate Drawing Examination.',
+        'Earned Trinity College London certification in acoustic guitar, shaping rhythm and timing in motion UI.',
+        'Achieved Grade B distinction in the Intermediate Drawing Examination for visual composition & form.',
+        'Combined musical ear with Web Audio API synthesizers and tactile micro-interactions.',
+      ],
+    },
+    {
+      year: '2024',
+      range: '2024 — EARLY JOURNEY',
+      title: 'First Lines of Code, Design Studies & Mobile-First Building',
+      org: 'Self-Taught Engineering Foundation · Nashik',
+      bullets: [
+        'Started building responsive HTML, CSS, JavaScript, and React projects directly from a phone and occasional laptop.',
+        'Studied typography, layout hierarchy, and motion principles to craft interfaces that feel deliberate and alive.',
+        'Laid the groundwork for combining frontend craft, 3D experimentation, and AI-assisted development.',
       ],
     },
   ];
@@ -697,7 +723,7 @@ export const HonorsTimeline: React.FC = () => {
             style={{ height: `${Math.min(100, progressPct)}%` }}
           />
 
-          <div className="space-y-16 sm:space-y-24 py-4">
+          <div className="space-y-24 sm:space-y-32 py-8">
             {milestones.map((m, i) => {
               const isActive = i === activeIdx;
               return (

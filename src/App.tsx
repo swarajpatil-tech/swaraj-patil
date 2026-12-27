@@ -68,10 +68,10 @@ export function App() {
         <StaggeredMenu
           position="right"
           isFixed
-          colors={theme === 'dark' ? ['#8b5cf6', '#141318'] : ['#ea580c', '#3b1638']}
-          accentColor={theme === 'dark' ? '#8b5cf6' : '#ea580c'}
-          menuButtonColor={theme === 'dark' ? '#ffffff' : '#1d1020'}
-          openMenuButtonColor={theme === 'dark' ? '#fafafa' : '#1d1020'}
+          colors={theme === 'dark' ? ['#c8874b', '#1f1c1a'] : ['#ea580c', '#3b1638']}
+          accentColor={theme === 'dark' ? '#c8874b' : '#ea580c'}
+          menuButtonColor={theme === 'dark' ? '#ede8e0' : '#1d1020'}
+          openMenuButtonColor={theme === 'dark' ? '#ede8e0' : '#1d1020'}
           items={MENU_ITEMS}
           socialItems={SOCIAL_ITEMS}
           displaySocials
