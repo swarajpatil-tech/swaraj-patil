@@ -2,16 +2,12 @@
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Award,
   CheckCircle2,
-  Code2,
   FileText,
-  Guitar,
   Instagram,
   Mail,
   MessageCircle,
   Play,
-  Sparkles,
   Terminal,
   TrendingUp,
 } from 'lucide-react';
@@ -567,74 +563,182 @@ export const SystemProfileTerminal: React.FC = () => {
   );
 };
 
-/** 5. Engineering & Honors Timeline (#timeline) */
+/** 5. Engineering & Honors Timeline (#timeline — therishithakor.com/my-story mechanism) */
 export const HonorsTimeline: React.FC = () => {
+  const sectionRef = React.useRef<HTMLElement | null>(null);
+  const itemRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const [activeIdx, setActiveIdx] = useState(0);
+
   const milestones = [
     {
-      date: '2026 Â· Technical Distinction',
+      year: '2026',
+      range: 'FEB 2026 — NOW',
       title: 'AI & Technical Excellence + Eureka 2.0 Innovation Award',
-      org: 'Council of Computing & Innovation Â· Eureka Conclave',
-      desc: 'Recognized for applied artificial intelligence workflows, multi-turn copilot architecture, and rapid interactive web prototyping.',
-      icon: Sparkles,
+      org: 'Council of Computing & Innovation · Eureka Conclave',
+      bullets: [
+        'Recognized for applied artificial intelligence workflows and multi-turn copilot architecture.',
+        'Built J.A.R.V.I.S. AI Workspace, Physica360 3D AI Studio, and PureFrame local image synthesis.',
+      ],
     },
     {
-      date: '2025 â€“ 2026 Â· Production Web',
-      title: 'Luxury Watch, Swaraj Pro Suite, Deep In Market & Madly Wholesale',
-      org: 'Founder & Lead Frontend Engineer Â· Nashik',
-      desc: 'Designed, coded, and shipped dark editorial storefronts, product showcases, financial edtech UI, and WhatsApp-automated wholesale ordering.',
-      icon: Code2,
+      year: '2026',
+      range: '2025 — 2026',
+      title: 'Production Websites, Storefronts & 39 Nashik Demos',
+      org: 'Independent Web & App Developer · Nashik',
+      bullets: [
+        'Shipped NEES1 School, Deeps In Market, Rainatek, Unicus Estate, Luxury Watch, and Madly Wholesale.',
+        'Crafted 39 single-file demo sites empowering local Nashik businesses with real web presence.',
+      ],
     },
     {
-      date: 'Certified Distinction Â· Arts',
+      year: '2026',
+      range: 'FEB — JUN 2026',
+      title: 'Godavari Conclave & Young Indians Parliament (YIP) Delegate',
+      org: 'Nashik District Administration · Yi / CII',
+      bullets: [
+        'Exhibited innovation directly to Hon. Collector & District Magistrate, Nashik.',
+        'Participated as an active delegate in the City Level Round of YIP 2026.',
+      ],
+    },
+    {
+      year: '2025',
+      range: 'CERTIFIED ARTS',
       title: 'Trinity College London Guitarist & Drawing Grade B',
-      org: 'Trinity College London Â· State Art Directorate',
-      desc: 'Classical & acoustic guitar certification paired with Grade B distinction in the Intermediate Drawing Examination.',
-      icon: Guitar,
-    },
-    {
-      date: 'Community & Policy',
-      title: 'Godavari Conclave & Young India Parliament (YIP) Delegate',
-      org: 'Nashik District Administration Â· Yi / CII',
-      desc: 'Exhibited innovation to the District Magistrate & Collector of Nashik and participated as a City Level Round delegate.',
-      icon: Award,
+      org: 'Trinity College London · State Art Directorate',
+      bullets: [
+        'Classical & acoustic guitar certification inspiring interactive Web Audio synthesizers.',
+        'Grade B distinction in the Intermediate Drawing Examination.',
+      ],
     },
   ];
 
-  return (
-    <section id="timeline" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1040px] mx-auto">
-      <div className="text-center mb-14">
-        <span className="sah-label mb-3">// CHRONICLE &amp; TRAJECTORY</span>
-        <h2 className="sah-h2">
-          Engineering &amp; Honors <span className="text-[var(--accent)]">Timeline.</span>
-        </h2>
-      </div>
+  React.useEffect(() => {
+    const onScroll = () => {
+      const mid = window.innerHeight * 0.44;
+      let best = 0;
+      let bestDist = Infinity;
+      itemRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.35;
+        const dist = Math.abs(center - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = idx;
+        }
+      });
+      setActiveIdx(best);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-      <div className="relative space-y-6 before:absolute before:left-5 md:before:left-1/2 before:top-2 before:bottom-2 before:w-[2px] before:bg-[var(--line)]">
-        {milestones.map((m, i) => {
-          const Icon = m.icon;
-          const right = i % 2 === 1;
-          return (
+  const active = milestones[activeIdx] ?? milestones[0];
+  const progressPct = ((activeIdx + 1) / milestones.length) * 100;
+
+  return (
+    <section
+      id="timeline"
+      ref={sectionRef}
+      className="relative py-24 sm:py-32 px-5 sm:px-8 overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(circle at 12% 18%, rgba(154, 78, 36, 0.22) 0%, transparent 45%), var(--bg)',
+      }}
+    >
+      <div className="max-w-[1160px] mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Sticky Left Column — Huge Dynamic Year & Progress */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[var(--ink-soft)] mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+            My story
+          </div>
+          <h2 className="font-head font-extrabold text-3xl sm:text-5xl text-[var(--ink)] tracking-tight leading-[1.05]">
+            Let&apos;s go back in time.
+          </h2>
+
+          <div className="mt-4 overflow-hidden h-[88px] sm:h-[116px] flex items-center">
             <motion.div
-              key={m.title}
-              {...fadeUp}
-              className={`relative flex flex-col md:flex-row ${right ? 'md:flex-row-reverse' : ''} items-start md:items-center gap-4`}
+              key={active.year + activeIdx}
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="font-head font-extrabold text-[4.5rem] sm:text-[6.5rem] leading-none tracking-[-0.04em] text-[var(--ink)]"
             >
-              <div className="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shadow-lg z-10">
-                <Icon className="w-4 h-4" />
-              </div>
-              <div className="pl-14 md:pl-0 md:w-[46%]">
-                <div className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--line)] shadow-sm">
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] mb-1">
-                    {m.date}
-                  </div>
-                  <h3 className="font-head font-bold text-lg text-[var(--ink)]">{m.title}</h3>
-                  <p className="font-mono text-[11px] text-[var(--ink-soft)] mt-0.5 mb-2">{m.org}</p>
-                  <p className="text-sm text-[var(--ink-soft)] leading-relaxed">{m.desc}</p>
-                </div>
-              </div>
+              {active.year}
             </motion.div>
-          );
-        })}
+          </div>
+
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-soft)] mt-2">
+            {active.range}
+          </div>
+
+          <div className="mt-5 flex items-center gap-3 max-w-[240px]">
+            <span className="font-mono text-xs text-[var(--ink-soft)] shrink-0">
+              0{activeIdx + 1} / 0{milestones.length}
+            </span>
+            <div className="h-[2px] flex-1 bg-[var(--line)] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[var(--ink)] transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Scrollable Column — Vertical Rail + Travelling Dot */}
+        <div className="lg:col-span-7 relative pl-8 sm:pl-10">
+          {/* Base rail */}
+          <div className="absolute left-2 top-2 bottom-2 w-[2px] bg-[var(--line)] rounded-full" />
+          {/* Active glowing progress fill */}
+          <div
+            className="absolute left-2 top-2 w-[2px] bg-[var(--ink)] rounded-full transition-all duration-500"
+            style={{ height: `${Math.min(100, progressPct)}%` }}
+          />
+
+          <div className="space-y-16 sm:space-y-24 py-4">
+            {milestones.map((m, i) => {
+              const isActive = i === activeIdx;
+              return (
+                <div
+                  key={m.title}
+                  ref={(el) => {
+                    itemRefs.current[i] = el;
+                  }}
+                  onClick={() => setActiveIdx(i)}
+                  className={`relative cursor-pointer transition-all duration-500 ${
+                    isActive ? 'opacity-100' : 'opacity-40 hover:opacity-75'
+                  }`}
+                >
+                  {/* Node dot on the rail */}
+                  <span
+                    className={`absolute -left-[29px] sm:-left-[37px] top-1.5 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+                      isActive
+                        ? 'bg-[var(--ink)] border-[var(--ink)] scale-110 shadow-[0_0_16px_rgba(255,255,255,0.45)]'
+                        : 'bg-[var(--bg)] border-[var(--ink-soft)]'
+                    }`}
+                  />
+                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-soft)] mb-2">
+                    {m.range}
+                  </div>
+                  <h3 className="font-head font-extrabold text-2xl sm:text-3xl text-[var(--ink)] tracking-tight leading-tight">
+                    {m.title}
+                  </h3>
+                  <p className="text-sm text-[var(--ink-soft)] mt-1 mb-4">{m.org}</p>
+                  <ul className="space-y-2 text-sm text-[var(--ink-soft)] leading-relaxed">
+                    {m.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2.5">
+                        <span className="text-[var(--accent)] mt-0.5">—</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -21,9 +21,6 @@ import {
   GALLERY_ITEMS,
   GalleryItem,
   PROFILE,
-  PROJECTS,
-  ProjectCategory,
-  ProjectItem,
   SERVICES,
   SKILL_GROUPS,
 } from '@/data/portfolio';
@@ -120,9 +117,6 @@ interface SahyadriExperienceProps {
 export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, soundEnabled }) => {
   const [activeService, setActiveService] = useState<number | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [projCat, setProjCat] = useState<ProjectCategory>('All');
-  const [activeProjId, setActiveProjId] = useState<string>(PROJECTS[0].id);
-  const [caseStudy, setCaseStudy] = useState<ProjectItem | null>(null);
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [inqName, setInqName] = useState('');
@@ -131,21 +125,15 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
   const [inqNote, setInqNote] = useState('');
 
   useEffect(() => {
-    if (!caseStudy && !lightbox) return;
+    if (!lightbox) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setCaseStudy(null);
         setLightbox(null);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [caseStudy, lightbox]);
-
-  const filteredProjects =
-    projCat === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === projCat);
-  const activeProj =
-    filteredProjects.find((p) => p.id === activeProjId) || filteredProjects[0];
+  }, [lightbox]);
 
   const carouselItems: CircularCarouselItem[] = GALLERY_ITEMS.map((g) => ({
     src: g.image,
@@ -154,7 +142,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
     subtitle: g.category,
   }));
 
-  const fadeBg = theme === 'dark' ? '#0b1022' : '#faf6f0';
+  const fadeBg = theme === 'dark' ? '#060608' : '#faf6f0';
   const mainCert = CREDENTIALS[0];
 
   return (
@@ -336,130 +324,6 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
 
       {/* Interactive Three-Door 3D Project Section (App Dev / Web Dev / AI & Automation Lab) */}
       <ThreeDoorsSection theme={theme} />
-
-      {/* // 04 â€” PROJECTS (Dynamic Glow + Tilted Browser-Window Mockup!) */}
-      <section
-        id="work"
-        className="relative py-24 sm:py-32 px-5 sm:px-8 overflow-hidden transition-all duration-700"
-        style={{ background: activeProj.glowGradient }}
-      >
-        <AnimatedContent distance={52} duration={0.85} blur={4} className="max-w-[1220px] mx-auto relative z-10">
-          <MarqueeGhost word={activeProj.watermark} />
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <span className="sah-label mb-3">// 03 â€” PROJECTS ({PROJECTS.length} BUILDS)</span>
-              <h2 className="sah-h2">
-                Selected <span style={{ color: activeProj.accentHex }}>work.</span>
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {(['All', 'Websites', 'E-Commerce', '3D & Audio', 'AI & Tools'] as ProjectCategory[]).map(
-                (cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => {
-                      setProjCat(cat);
-                      const list = cat === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === cat);
-                      if (list.length) setActiveProjId(list[0].id);
-                    }}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                      projCat === cat
-                        ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
-                        : 'bg-[var(--card)]/80 border-[var(--line)] text-[var(--ink)]'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                )
-              )}
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-2 max-h-[540px] overflow-y-auto no-scrollbar pr-1">
-              {filteredProjects.map((p) => {
-                const active = p.id === activeProj.id;
-                return (
-                  <button
-                    key={p.id}
-                    onClick={() => setActiveProjId(p.id)}
-                    onMouseEnter={() => setActiveProjId(p.id)}
-                    className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
-                      active
-                        ? 'bg-[var(--card)] border-[var(--accent)] shadow-lg'
-                        : 'bg-[var(--card)]/55 border-[var(--line)] hover:bg-[var(--card)]'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold" style={{ color: p.accentHex }}>
-                          {p.index}
-                        </span>
-                        <span className="font-head font-bold text-base text-[var(--ink)] truncate">
-                          {p.title}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[var(--ink-soft)] mt-1 line-clamp-1">{p.tagline}</p>
-                    </div>
-                    <ArrowRight className="w-4 h-4 shrink-0 text-[var(--ink-soft)]" />
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Tilted Browser-Window Mockup reacting to hover */}
-            <div className="lg:col-span-7 sticky top-24">
-              <div
-                onClick={() => setCaseStudy(activeProj)}
-                className="group cursor-pointer rounded-[26px] overflow-hidden bg-[#101018] text-white border border-white/15 shadow-2xl transition-transform duration-500 [transform:perspective(1200px)_rotateX(3deg)_rotateY(-4deg)] hover:[transform:perspective(1200px)_rotateX(0deg)_rotateY(0deg)]"
-              >
-                <div className="flex items-center justify-between px-4 py-3 bg-white/[0.05] border-b border-white/10">
-                  <div className="flex gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-300" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                  </div>
-                  <span className="font-mono text-[10px] text-white/60 uppercase">
-                    {activeProj.status} Â· Link coming soon
-                  </span>
-                </div>
-                <div className="aspect-[16/9] overflow-hidden bg-black">
-                  <img
-                    src={activeProj.image}
-                    alt={activeProj.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-                <div className="p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-head font-extrabold text-3xl">{activeProj.title}</h3>
-                    {(activeProj.repoUrl || activeProj.liveUrl) && (
-                      <a
-                        href={activeProj.repoUrl || activeProj.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#0e0e18] hover:bg-[#ea580c] hover:text-white font-bold text-xs transition-colors shadow-lg"
-                      >
-                        {activeProj.linkLabel || 'Visit Live Site'}
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
-                  <p className="text-sm text-white/80 leading-relaxed">{activeProj.summary}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProj.stack.map((t) => (
-                      <span key={t} className="px-3 py-1 rounded-full bg-white/10 text-xs">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </AnimatedContent>
-      </section>
 
       <GuitarStringDivider noteFreq={196.0} noteLabel="G3" soundEnabled={soundEnabled} />
 
@@ -692,56 +556,6 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       </footer>
 
       {/* Case Study Modal */}
-      {caseStudy && (
-        <div className="fixed inset-0 z-[95] bg-black/80 backdrop-blur-lg flex items-center justify-center p-4" onClick={() => setCaseStudy(null)}>
-          <div className="relative max-w-3xl w-full max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#160b20] text-white border border-white/15" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setCaseStudy(null)} aria-label="Close modal" className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-[#ea580c] flex items-center justify-center">
-              <X className="w-5 h-5" />
-            </button>
-            <img src={caseStudy.image} alt={caseStudy.title} className="w-full aspect-[16/9] object-cover" />
-            <div className="p-6 sm:p-8 space-y-5">
-              <div>
-                <p className="font-mono text-xs text-amber-300 uppercase">
-                  {caseStudy.index} Â· {caseStudy.category} Â· {caseStudy.liveNote}
-                </p>
-                <h3 className="font-head font-extrabold text-3xl mt-1">{caseStudy.title}</h3>
-                <p className="text-sm text-white/80 mt-2">{caseStudy.summary}</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {caseStudy.liveUrl && (
-                  <a
-                    href={caseStudy.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#ea580c] hover:bg-[#f97316] text-white font-bold text-xs transition-colors"
-                  >
-                    Visit Live Site <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-                {caseStudy.repoUrl && (
-                  <a
-                    href={caseStudy.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition-colors"
-                  >
-                    View GitHub Repo <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {caseStudy.stack.map((t) => (
-                  <span key={t} className="px-3 py-1 rounded-full bg-white/10 text-xs inline-flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-400" /> {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Lightbox Modal */}
       {lightbox && (
         <div className="fixed inset-0 z-[95] bg-black/85 backdrop-blur-lg flex items-center justify-center p-4" onClick={() => setLightbox(null)}>
           <div className="relative max-w-4xl w-full rounded-[24px] overflow-hidden bg-[#0e0e18] border border-white/15" onClick={(e) => e.stopPropagation()}>

@@ -9,6 +9,7 @@ import { MagneticButton } from '@/components/MagneticButton';
 import { SahyadriExperience } from '@/components/SahyadriExperience';
 import { SwarajCopilotBot } from '@/components/SwarajCopilotBot';
 import { PowerCardPage } from '@/components/PowerCardPage';
+import { PullCordToggle } from '@/components/PullCordToggle';
 import TechText from '@/components/TechText';
 import { PROFILE } from '@/data/portfolio';
 
@@ -16,7 +17,7 @@ const MENU_ITEMS = [
   { label: 'Home', ariaLabel: 'Go to home', link: '#top' },
   { label: 'About', ariaLabel: 'Go to about', link: '#about' },
   { label: 'Services', ariaLabel: 'Go to services', link: '#services' },
-  { label: 'Work', ariaLabel: 'Go to work', link: '#work' },
+  { label: 'Work', ariaLabel: 'Go to work', link: '#doors' },
   { label: 'Gallery', ariaLabel: 'Go to gallery', link: '#gallery' },
   { label: 'Recognition', ariaLabel: 'Go to recognition', link: '#recognition' },
   { label: 'Contact', ariaLabel: 'Go to contact', link: '#contact' },
@@ -91,6 +92,11 @@ export function App() {
           logoUrl="./images/swaraj-patil-nashik.webp"
         />
 
+        <PullCordToggle
+          theme={theme}
+          onToggle={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        />
+
         {/* Compact Floating Theme & Sound Toggles (bottom-left, zero overlap with StaggeredMenu logo!) */}
         <div className="fixed bottom-5 left-5 z-[50] flex items-center gap-2">
           <button
@@ -161,7 +167,7 @@ export function App() {
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
                 <MagneticButton
-                  href="#work"
+                  href="#doors"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#1d1020] font-bold text-sm shadow-xl"
                 >
                   View work <ArrowRight className="w-4 h-4" />
