@@ -2,8 +2,10 @@ import React, { useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Check, ExternalLink, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '@/data/portfolio';
+import { WebDevShowcase } from '@/components/WebDevShowcase';
+import { GraphicDesignShowcase } from '@/components/GraphicDesignShowcase';
 
-export type DoorId = 'apps' | 'web' | 'ai';
+export type DoorId = 'apps' | 'web' | 'graphic' | 'ai';
 
 interface DoorConfig {
   id: DoorId;
@@ -68,6 +70,25 @@ const DOORS: DoorConfig[] = [
       'pforpix-live',
       'sandeeps-music-academy',
     ],
+  },
+  {
+    id: 'graphic',
+    plateTop: 'GRAPHIC',
+    plateBottom: 'DESIGNER',
+    title: 'Graphic Design',
+    eyebrow: 'CAMPAIGNS, POSTERS & EDITORIAL CRAFT',
+    subtitle: 'Clothespin gallery of social campaigns, posters, carousels, thumbnails & visual identities.',
+    doorColor: '#563949', // Muted plum burgundy matching therishithakor.com
+    doorDarkColor: '#3a2531',
+    accent: '#d97757',
+    pageBg: 'linear-gradient(155deg, #1b1218 0%, #312029 55%, #4a313e 100%)',
+    bullets: [
+      'Editorial real-estate & luxury campaign posters',
+      'Minimalist art direction & Swiss-grid carousels',
+      'High-CTR thumbnails & bold event launch visuals',
+      'Scroll-driven clothespin-on-a-wire showcase',
+    ],
+    projectIds: ['pforpix-live', 'madly-wholesale', 'luxury-watch'],
   },
   {
     id: 'ai',
@@ -238,7 +259,7 @@ function ArchedDoor({
 
       {/* Outer Arched Alabaster Molding Frame */}
       <div
-        className="relative w-[108px] h-[250px] sm:w-[210px] sm:h-[420px] lg:w-[248px] lg:h-[490px] p-[7px] sm:p-[13px] pb-0 transition-shadow duration-300"
+        className="relative w-[82px] h-[205px] sm:w-[162px] sm:h-[360px] lg:w-[218px] lg:h-[448px] p-[5px] sm:p-[11px] pb-0 transition-shadow duration-300"
         style={{
           borderRadius: '999px 999px 0 0',
           background: `linear-gradient(180deg, ${frameColor} 0%, ${
@@ -371,8 +392,10 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
   );
 
   const zoomOrigin = useMemo(() => {
-    if (openingDoor === 'apps') return '22% 58%';
-    if (openingDoor === 'ai') return '78% 58%';
+    if (openingDoor === 'apps') return '16% 58%';
+    if (openingDoor === 'web') return '39% 58%';
+    if (openingDoor === 'graphic') return '61% 58%';
+    if (openingDoor === 'ai') return '84% 58%';
     return '50% 58%';
   }, [openingDoor]);
 
@@ -541,7 +564,22 @@ export const ThreeDoorsSection: React.FC<{ theme?: 'dark' | 'light' }> = ({
 
       {/* Opened Door Full-Screen Portal Showcase */}
       <AnimatePresence>
-        {currentDoor && (
+        {currentDoor?.id === 'web' && (
+          <WebDevShowcase
+            key="web-showcase"
+            projects={getProjectsForDoor(currentDoor)}
+            onClose={handleClose}
+            onSwitchDoor={(nextId) => switchToDoor(nextId)}
+          />
+        )}
+        {currentDoor?.id === 'graphic' && (
+          <GraphicDesignShowcase
+            key="graphic-showcase"
+            onClose={handleClose}
+            onSwitchDoor={(nextId) => switchToDoor(nextId)}
+          />
+        )}
+        {currentDoor && currentDoor.id !== 'web' && currentDoor.id !== 'graphic' && (
           <motion.div
             key={currentDoor.id}
             initial={{ opacity: 0, scale: 1.03 }}
