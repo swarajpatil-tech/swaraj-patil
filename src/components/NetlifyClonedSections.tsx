@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -197,7 +197,7 @@ export const AutomationShowcase: React.FC<{ theme?: 'dark' | 'light' }> = ({ the
   ];
 
   return (
-    <section id="automation" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto">
+    <section id="automation" className="py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto">
       <AnimatedContent distance={48} duration={0.8} blur={5} stagger={0.08} className="mb-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
@@ -667,7 +667,7 @@ export const HonorsTimeline: React.FC = () => {
     <section
       id="timeline"
       ref={sectionRef}
-      className="relative py-24 sm:py-32 px-5 sm:px-8 overflow-x-clip"
+      className="relative py-14 sm:py-28 px-5 sm:px-8 overflow-x-clip"
       style={{
         background:
           'radial-gradient(circle at 12% 18%, rgba(154, 78, 36, 0.22) 0%, transparent 45%), var(--bg)',
@@ -723,7 +723,7 @@ export const HonorsTimeline: React.FC = () => {
             style={{ height: `${Math.min(100, progressPct)}%` }}
           />
 
-          <div className="space-y-24 sm:space-y-32 py-8">
+          <div className="space-y-12 sm:space-y-32 py-4 sm:py-8">
             {milestones.map((m, i) => {
               const isActive = i === activeIdx;
               return (

@@ -151,7 +151,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <StackMarqueeStrip />
 
       {/* // 01 â€” ABOUT + REAL 3D LANYARD (Full unclipped view!) */}
-      <section id="about" className="relative py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto overflow-visible">
+      <section id="about" className="relative py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto overflow-visible">
         <MarqueeGhost word="ABOUT" />
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
           {/* Installed @react-bits Lanyard (real Three.js physics â€” full unclipped view!) */}
@@ -248,7 +248,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       {/* // 02 â€” SERVICES (Cursor-Following Preview Image on Hover!) */}
       <section
         id="services"
-        className="relative py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto"
+        className="relative py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto"
         onMouseMove={(e) => setCursorPos({ x: e.clientX, y: e.clientY })}
       >
         <MarqueeGhost word="SERVICES" />
@@ -334,7 +334,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <ModelShowcaseSection theme={theme} />
 
       {/* // 05 â€” ROLLING GALLERY (Installed @react-bits CircularCarousel!) */}
-      <section id="gallery" className="relative py-20 sm:py-28 overflow-hidden">
+      <section id="gallery" className="relative py-12 sm:py-24 overflow-hidden">
         <AnimatedContent distance={44} duration={0.8} stagger={0.08} className="max-w-[1220px] mx-auto px-5 sm:px-8 mb-6">
           <span className="sah-label mb-3">// 04 â€” GALLERY</span>
           <h2 className="sah-h2">
@@ -345,7 +345,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
           </p>
         </AnimatedContent>
 
-        <InViewGate heightClass="h-[460px] sm:h-[520px]">
+        <InViewGate heightClass="h-[340px] sm:h-[500px]">
           <Suspense fallback={null}>
             <CircularCarousel
               items={carouselItems}
@@ -369,7 +369,7 @@ export const SahyadriExperience: React.FC<SahyadriExperienceProps> = ({ theme, s
       <GuitarStringDivider noteFreq={246.94} noteLabel="B3" soundEnabled={soundEnabled} />
 
       {/* // 06 â€” RECOGNITION */}
-      <section id="recognition" className="py-20 sm:py-28 px-5 sm:px-8 max-w-[1220px] mx-auto">
+      <section id="recognition" className="py-12 sm:py-24 px-5 sm:px-8 max-w-[1220px] mx-auto">
         <AnimatedContent distance={44} duration={0.8} blur={5} stagger={0.08}>
           <span className="sah-label mb-3">// 05 â€” RECOGNITION</span>
           <h2 className="sah-h2 mb-12">
